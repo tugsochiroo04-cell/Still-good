@@ -4,9 +4,9 @@ APP CODE — you should not need to change anything below here.
 (function () {
 "use strict";
 const STATUS = {
-eat: { label: "Eat it", icon: "check", hint: "Fine now, if it has been stored right." },
-soon: { label: "Eat it soon", icon: "clock", hint: "Still safe, but not for long." },
-toss: { label: "Throw it out", icon: "trash", hint: "Not worth the risk." }
+eat: { label: "Eat it", icon: "check", hint: "Fine to eat now, if it has been stored right." },
+soon: { label: "Eat it soon", icon: "clock", hint: "Still safe now, but not for long." },
+toss: { label: "Throw it out", icon: "trash", hint: "Not worth the risk. When in doubt, throw it out." }
 };
 const GROUP_ORDER = [
 "Dairy & eggs",
@@ -213,9 +213,32 @@ results.push({ entry: food, score: best.score, fuzzy: best.fuzzy, term: best.ter
 });
 results.sort(function (a, b) {
 if (b.score !== a.score) return b.score - a.score;
-return a.index - b.index;
+return b.index - a.index;
 });
 return { results: results, qWords: qWords, q: q };
+}
+function suggestFoods(rawQuery) {
+const q = normalizeText(rawQuery);
+const qWords = tokenizeQuery(q).filter(function (w) { return w.length >= 3; });
+if (!qWords.length) return [];
+const scored = [];
+FOODS.forEach(function (food, index) {
+if (food.kind === "check") return;
+let hits = 0;
+qWords.forEach(function (qw) {
+const found = food.normAliases.some(function (term) {
+return term.split(" ").some(function (tw) {
+if (tw === qw || tw.indexOf(qw) === 0 || qw.indexOf(tw) === 0) return true;
+const lim = typoLimit(Math.max(qw.length, tw.length));
+return lim > 0 && Math.abs(tw.length - qw.length) <= lim && editDistance(qw, tw) <= lim;
+});
+});
+if (found) hits++;
+});
+if (hits > 0) scored.push({ food: food, score: hits * 10 + (hits === qWords.length ? 5 : 0), index: index });
+});
+scored.sort(function (a, b) { return b.score - a.score || b.index - a.index; });
+return scored.slice(0, 3).map(function (s) { return s.food; });
 }
 /* ---------- Card builders ---------- */
 function doubtMarkup() {
@@ -244,15 +267,16 @@ return (
 "<p>" + escapeHtml(body) + "</p>" +
 action +
 "</div>" +
+relatedMarkup(opts.suggestions || [], opts.suggestionLabel || "Closest foods:") +
 doubtMarkup() +
 "</article>"
 );
 }
-function relatedMarkup(foods) {
+function relatedMarkup(foods, label) {
 if (!foods.length) return "";
 return (
 '<div class="related" aria-label="Other possible matches">' +
-'<span class="related__label">Also check:</span>' +
+'<span class="related__label">' + escapeHtml(label || "Also check:") + '</span>' +
 foods.map(function (food) {
 return (
 '<button class="chip" type="button" data-query="' + escapeHtml(food.name) + '">' +
@@ -307,9 +331,9 @@ if (reducedMotion) return;
 const card = els.result.querySelector(".answer");
 if (card) {
 card.classList.add("swap");
-card.addEventListener("animationend", function () {
-card.classList.remove("swap");
-}, { once: true });
+card.addEventListener("animationend", function (event) {
+if (event.target === card) card.classList.remove("swap");
+});
 }
 }
 function render(options) {
@@ -347,13 +371,18 @@ return;
 }
 if (search.results.length === 0) {
 setNote("");
+const suggestions = suggestFoods(raw);
 swapIn(idleCard({
 pillLabel: "No match yet",
 pillIcon: "search",
 mark: "?",
 title: "We don’t have “" + trimmed + "” yet.",
-body: "Try a simpler food name like “rice”, “milk”, or “chicken”. Or browse the full list and tap a food.",
-buttonLabel: "Browse all " + FOOD_COUNT + " foods"
+body: suggestions.length
+? "We could not find that food. Pick a close match below, or browse the full list."
+: "Try a simpler food name like “rice”, “milk”, or “chicken”. Or browse the full list and tap a food.",
+buttonLabel: "Browse all " + FOOD_COUNT + " foods",
+suggestions: suggestions,
+suggestionLabel: "Closest foods:"
 }));
 return;
 }
