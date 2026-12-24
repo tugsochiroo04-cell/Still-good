@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Is it still good?">
+  <rect width="512" height="512" rx="116" fill="#1d342a"/>
+  <circle cx="256" cy="264" r="176" fill="#fffdf7"/>
+  <circle cx="256" cy="264" r="136" fill="none" stroke="#1d342a" stroke-width="9" opacity=".2"/>
+  <circle cx="256" cy="264" r="144" fill="none" stroke="#1d342a" stroke-width="4" opacity=".07"/>
+  <text x="256" y="346" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="232" fill="#d9502f">?</text>
+  <circle cx="408" cy="110" r="36" fill="#f0b84b"/>
+  <path d="M393 110.5l10.5 10.5 19-21" fill="none" stroke="#1d342a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
