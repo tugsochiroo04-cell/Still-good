@@ -231,3 +231,21 @@ to{opacity:1;transform:translateY(0) scale(1)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}
 *,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important}
 }
+.related .chip{animation:chipIn .32s ease both}
+.related .chip:nth-child(2){animation-delay:.04s}
+.related .chip:nth-child(3){animation-delay:.08s}
+.related .chip:nth-child(4){animation-delay:.12s}
+.related .chip:nth-child(5){animation-delay:.16s}
+@keyframes chipIn{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+.answer.swap .answer__summary,.answer.swap .storage,.answer.swap .tip,.answer.swap .doubt{animation:riseIn .34s ease both}
+.answer.swap .answer__summary{animation-delay:.05s}
+.answer.swap .storage{animation-delay:.1s}
+.answer.swap .tip{animation-delay:.15s}
+.answer.swap .doubt{animation-delay:.2s}
+@keyframes riseIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero-art__blob{animation:blobFloat 12s ease-in-out infinite}
+@keyframes blobFloat{0%,100%{transform:translate(-50%,-50%) rotate(-9deg)}50%{transform:translate(-50%,-52%) rotate(-5deg)}}
+.hero-art__ring{animation:ringSpin 70s linear infinite}
+@keyframes ringSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.idle__mark{animation:markBob 5s ease-in-out infinite}
+@keyframes markBob{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-4px)}}
