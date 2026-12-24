@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Is it still good? — Food safety answers in plain English</title>
 <meta name="description" content="Type a food and get a straight answer: eat it, eat it soon, or throw it out. Free, private, and works offline.">
-<meta name="theme-color" content="#f7f0df">
+<meta name="theme-color" content="#f7f0df" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141f1a" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style-extra.css">
 </head>
 <body id="top">
 <a class="sr-only" href="#food-search">Skip to the food search</a>
@@ -26,6 +28,10 @@
 </span>
 <span>still good?</span>
 </a>
+<button class="install-btn" id="install-btn" type="button" hidden title="Install this page as an app">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5l4.5 4.5 4.5-4.5M5 19.5h14"/></svg>
+Install
+</button>
 <span class="offline-pill" title="After your first visit, this page works without internet.">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M3 3l18 18"/>
@@ -89,7 +95,7 @@ aria-describedby="search-note"
 </div>
 <button class="browse-link" type="button" data-action="browse">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h6.5a2 2 0 0 1 2 2V19a2 2 0 0 0-2-2H4zM20 5.5h-6.5a2 2 0 0 0-2 2V19a2 2 0 0 1 2-2H20z"/></svg>
-Browse all <span data-food-count>115</span> foods
+Browse all <span data-food-count>124</span> foods
 </button>
 </div>
 <div class="hero__side">
@@ -241,7 +247,7 @@ Browse-all dialog
 <div class="browse__head">
 <div>
 <p class="section-kicker">The whole list</p>
-<h2 id="browse-title">Browse all <span data-food-count>115</span> foods</h2>
+<h2 id="browse-title">Browse all <span data-food-count>124</span> foods</h2>
 </div>
 <button class="browse__close" type="button" data-action="close-browse" aria-label="Close food list">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -254,6 +260,7 @@ Browse-all dialog
 <script src="foods-extra.js"></script>
 <script src="foods-extra2.js"></script>
 <script src="foods-extra3.js"></script>
+<script src="foods-extra4.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
