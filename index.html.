@@ -1,0 +1,26 @@
+!DOCTYPE html>
+<html>
+<head>
+  <title>Is it still good?</title>
+  <meta name="viewport" content="width=device-width">
+</head>
+<body>
+  <h1>Is it still good?</h1>
+  <input id="food" placeholder="Type a food">
+  <button onclick="check()">Check</button>
+  <p id="answer"></p>
+
+  <script>
+    const answers = {
+      rice: "Cooked rice: eat within 1 day. Throw out after 2 days.",
+      milk: "Milk: fine until the date if kept cold. Throw out if it smells sour.",
+      bread: "Bread: fine a few days. Throw out if you see mold."
+    };
+    function check() {
+      const word = document.getElementById("food").value.toLowerCase().trim();
+      document.getElementById("answer").textContent =
+        answers[word] || "No answer yet for that food.";
+    }
+  </script>
+</body>
+</html>
