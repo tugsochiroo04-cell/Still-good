@@ -382,6 +382,10 @@ const fullyVisible = rect.top >= 8 && rect.bottom <= viewport - 8;
 if (fullyVisible) return;
 els.result.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
 }
+function setQuery(value, options) {
+els.input.value = value;
+render(options || {});
+}
 /* ---------- Browse dialog ---------- */
 function buildBrowseList() {
 const html = GROUP_ORDER.map(function (group) {
