@@ -1,10 +1,13 @@
 /* Offline helper for "Is it still good?"
    Cache-first for this small static site. Bump CACHE_VERSION when you publish
    changes so phones pick up the new files. */
-const CACHE_VERSION = "still-good-v2";
+const CACHE_VERSION = "still-good-v3";
 const ASSETS = [
   "./",
   "./index.html",
+  "./style.css",
+  "./foods.js",
+  "./app.js",
   "./manifest.webmanifest",
   "./icon.svg"
 ];
