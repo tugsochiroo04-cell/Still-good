@@ -33,8 +33,12 @@ room: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap
 bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 18h5.6M10 21h4M12 3a6.2 6.2 0 0 0-3.5 11.3c.7.5 1.1 1.2 1.1 2V17h4.8v-.7c0-.8.4-1.5 1.1-2A6.2 6.2 0 0 0 12 3z"/></svg>',
 doubt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.6 2.6 0 1 1 4 2.2c-.9.6-1.6 1.1-1.6 2.2"/><circle cx="12" cy="17.1" r=".9" fill="currentColor" stroke="none"/></svg>',
 search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.6 4.6"/></svg>',
-book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h6.5a2 2 0 0 1 2 2V19a2 2 0 0 0-2-2H4zM20 5.5h-6.5a2 2 0 0 0-2 2V19a2 2 0 0 1 2-2H20z"/></svg>'
+book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h6.5a2 2 0 0 1 2 2V19a2 2 0 0 0-2-2H4zM20 5.5h-6.5a2 2 0 0 0-2 2V19a2 2 0 0 1 2-2H20z"/></svg>',
+dice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.1" fill="currentColor" stroke="none"/></svg>',
+share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.8M8 7.5l4-4 4 4M5.5 12.5v5.2a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-5.2"/></svg>',
+download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5l4.5 4.5 4.5-4.5M5 19.5h14"/></svg>'
 };
+const RECENT_KEY = "still-good:recent-foods";
 const els = {
 input: document.getElementById("food-search"),
 form: document.getElementById("search-form"),
@@ -240,6 +244,42 @@ if (hits > 0) scored.push({ food: food, score: hits * 10 + (hits === qWords.leng
 scored.sort(function (a, b) { return b.score - a.score || b.index - a.index; });
 return scored.slice(0, 3).map(function (s) { return s.food; });
 }
+/* ---------- Recent foods and shareable links ---------- */
+function getRecent() {
+try {
+const raw = window.localStorage.getItem(RECENT_KEY);
+const list = raw ? JSON.parse(raw) : [];
+if (!Array.isArray(list)) return [];
+return list.map(function (name) {
+return FOODS.find(function (food) { return food.name === name; });
+}).filter(Boolean).slice(0, 5);
+} catch (error) {
+return [];
+}
+}
+function rememberRecent(name) {
+try {
+const raw = window.localStorage.getItem(RECENT_KEY);
+let list = raw ? JSON.parse(raw) : [];
+if (!Array.isArray(list)) list = [];
+list = [name].concat(list.filter(function (item) { return item !== name; })).slice(0, 5);
+window.localStorage.setItem(RECENT_KEY, JSON.stringify(list));
+} catch (error) {
+/* Private mode or full storage: skip quietly. */
+}
+}
+function syncUrl(name) {
+try {
+const hash = window.location.hash;
+if (name) {
+window.history.replaceState(null, "", "?q=" + encodeURIComponent(name) + hash);
+} else {
+window.history.replaceState(null, "", window.location.pathname + hash);
+}
+} catch (error) {
+/* Older browsers: the page still works without a link. */
+}
+}
 /* ---------- Card builders ---------- */
 function doubtMarkup() {
 return '<p class="doubt">' + ICONS.doubt + '<span>When in doubt, throw it out.</span></p>';
@@ -252,9 +292,16 @@ const mark = opts.mark || "?";
 const markClass = opts.markClass ? " idle__mark--text" : "";
 const title = opts.title || "What’s in your fridge?";
 const body = opts.body || "Type a food in the box above. We’ll give you a straight answer and tell you how long it keeps.";
-const action = opts.buttonLabel
+const action = opts.hideActions
+? ""
+: '<div class="idle__actions">' +
+(opts.buttonLabel
 ? '<button class="btn" type="button" data-action="browse">' + ICONS.book + escapeHtml(opts.buttonLabel) + "</button>"
-: "";
+: "") +
+(opts.showRandom
+? '<button class="btn btn--ghost" type="button" data-action="random">' + ICONS.dice + "Pick one for me</button>"
+: "") +
+"</div>";
 return (
 '<article class="answer answer--idle">' +
 '<div class="answer__top">' +
@@ -268,6 +315,7 @@ return (
 action +
 "</div>" +
 relatedMarkup(opts.suggestions || [], opts.suggestionLabel || "Closest foods:") +
+relatedMarkup(opts.recent || [], "Recently checked:") +
 doubtMarkup() +
 "</article>"
 );
@@ -300,7 +348,10 @@ return (
 '<article class="answer answer--' + food.status + '" data-food="' + food.id + '">' +
 '<div class="answer__top">' +
 '<span class="status-pill">' + ICONS[status.icon] + escapeHtml(label) + "</span>" +
+'<span class="answer__meta">' +
 '<span class="answer__kind">' + kindLabel + "</span>" +
+'<button class="share-btn" type="button" data-action="share" aria-label="Share this answer" title="Share this answer">' + ICONS.share + "</button>" +
+"</span>" +
 "</div>" +
 '<div class="answer__head">' +
 '<span class="answer__emoji" aria-hidden="true">' + food.emoji + "</span>" +
@@ -344,7 +395,7 @@ els.clear.hidden = trimmed.length === 0;
 els.hero.classList.toggle("has-result", trimmed.length > 0);
 if (!trimmed) {
 setNote("");
-swapIn(idleCard());
+swapIn(idleCard({ showRandom: true, recent: getRecent() }));
 return;
 }
 const search = searchFoods(raw);
@@ -398,6 +449,8 @@ setNote('Did you mean <button class="inline-link" type="button" data-query="' + 
 } else {
 setNote("");
 }
+rememberRecent(best.entry.name);
+syncUrl(best.entry.name);
 swapIn(answerCard(best, related));
 if (opts.scroll) {
 scrollToResult();
@@ -414,6 +467,31 @@ els.result.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: 
 function setQuery(value, options) {
 els.input.value = value;
 render(options || {});
+}
+function pickRandomFood() {
+const foods = FOODS.filter(function (food) { return food.kind === "food"; });
+if (!foods.length) return;
+const food = foods[Math.floor(Math.random() * foods.length)];
+setQuery(food.name, { scroll: true });
+}
+function shareAnswer() {
+const titleNode = document.querySelector(".answer__title");
+const name = titleNode ? titleNode.textContent : "";
+const text = "Is it still good? Check " + (name || "this food") + ".";
+const url = window.location.href;
+if (navigator.share) {
+navigator.share({ title: "Is it still good?", text: text, url: url }).catch(function () {});
+return;
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(url).then(function () {
+setNote("Link copied. Send it to whoever needs it.");
+}).catch(function () {
+setNote("Could not copy the link. Copy it from the address bar.");
+});
+} else {
+setNote("Copy the link from the address bar to share this answer.");
+}
 }
 /* ---------- Browse dialog ---------- */
 function buildBrowseList() {
@@ -487,6 +565,10 @@ if (action === "browse") {
 openBrowse();
 } else if (action === "close-browse") {
 closeBrowse();
+} else if (action === "random") {
+pickRandomFood();
+} else if (action === "share") {
+shareAnswer();
 }
 return;
 }
@@ -512,6 +594,14 @@ document.documentElement.classList.remove("modal-open");
 /* Escape closes older browsers that do not fire "cancel". */
 document.addEventListener("keydown", function (event) {
 if (event.key === "Escape" && els.browseDialog.hasAttribute("open")) closeBrowse();
+if (event.key === "/" && document.activeElement !== els.input && !event.ctrlKey && !event.metaKey && !event.altKey) {
+event.preventDefault();
+els.input.focus();
+}
+if (event.key === "Escape" && document.activeElement === els.input && els.input.value) {
+els.input.value = "";
+render();
+}
 });
 /* Keep the clear button correct if the browser restores a saved value. */
 window.addEventListener("pageshow", function () {
@@ -520,9 +610,42 @@ if (els.input.value.trim()) render();
 /* ---------- Start ---------- */
 buildBrowseList();
 els.clear.hidden = true;
-if (els.input.value.trim()) {
-render();
+let startQuery = "";
+let startBrowse = false;
+try {
+const params = new URLSearchParams(window.location.search);
+startQuery = params.get("q") || "";
+startBrowse = params.get("browse") === "1";
+} catch (error) {
+startQuery = "";
 }
+if (startQuery.trim()) els.input.value = startQuery;
+render();
+if (startBrowse) openBrowse();
+/* ---------- Install prompt (Chrome, Edge and other Chromium browsers) ---------- */
+let installPrompt = null;
+const installBtn = document.getElementById("install-btn");
+window.addEventListener("beforeinstallprompt", function (event) {
+event.preventDefault();
+installPrompt = event;
+if (installBtn) installBtn.hidden = false;
+});
+if (installBtn) {
+installBtn.addEventListener("click", function () {
+if (!installPrompt) return;
+installPrompt.prompt();
+const current = installPrompt;
+installPrompt = null;
+if (current.userChoice && current.userChoice.then) {
+current.userChoice.then(function (choice) {
+if (choice && choice.outcome === "accepted") installBtn.hidden = true;
+}).catch(function () {});
+}
+});
+}
+window.addEventListener("appinstalled", function () {
+if (installBtn) installBtn.hidden = true;
+});
 /* ---------- Offline support ---------- */
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
 window.addEventListener("load", function () {
