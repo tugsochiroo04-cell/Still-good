@@ -14,5 +14,22 @@
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Check cooked chicken",
+      "short_name": "Chicken",
+      "url": "./?q=Cooked%20chicken"
+    },
+    {
+      "name": "Check cooked rice",
+      "short_name": "Rice",
+      "url": "./?q=Cooked%20rice"
+    },
+    {
+      "name": "Browse all foods",
+      "short_name": "Browse",
+      "url": "./?browse=1"
+    }
   ]
 }
