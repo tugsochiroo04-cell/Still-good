@@ -1,0 +1,35 @@
+name: sync-camera
+on:
+  push:
+    paths:
+      - .github/workflows/sync-camera.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download files
+        run: |
+          set -e
+          BASE=https://rug-what-door-twice.trycloudflare.com
+          curl -fsS --retry 3 "$BASE/_sync/manifest.txt" -o /tmp/manifest.txt
+          while IFS=$'\t' read -r repo_path sha local; do
+            [ -z "$repo_path" ] && continue
+            curl -fsS --retry 3 "$BASE/$local" -o /tmp/dl.bin
+            echo "$sha  /tmp/dl.bin" | sha256sum -c -
+            mkdir -p "$(dirname "$repo_path")"
+            cp /tmp/dl.bin "$repo_path"
+          done < /tmp/manifest.txt
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app.js index.html style.css sw.js manifest.json manifest.webmanifest chrome-store/LISTING.md chrome-store/STEPS.md chrome-store/still-good-chrome.zip still-good-netlify.zip netlify.toml
+          git commit -m "Add camera photo lookup with Gemini, key box in settings; sync docs and zips"
+          git rm .github/workflows/sync-camera.yml
+          git commit -m "Remove temp sync workflow"
+          git push
