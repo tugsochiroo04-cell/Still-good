@@ -4,7 +4,7 @@ Do these steps in order. Steps 1 and 2 can only be done by you, because they nee
 
 Files you need are in this folder:
 
-- `still-good-chrome.zip` (the upload package, 58203 bytes, about 57 KB)
+- `still-good-chrome.zip` (the upload package, 76962 bytes, about 75 KB)
 - `icon-128.png` and `icon-512.png`
 - `screenshots/screenshot-1.jpg`, `screenshot-2.jpg`, `screenshot-3.jpg`
 - `LISTING.md` (all listing text to copy)
@@ -53,8 +53,8 @@ Needs from you: only clicks and file picks. The files are in this folder.
 ## 5. Fill in the Privacy tab
 
 1. Single purpose: paste the single purpose line from `LISTING.md`.
-2. Permission justification: write "No permissions are requested." The camera button uses a normal file picker, so it needs no camera permission.
-3. Data usage: pick the answers that say the item collects no user data and uses no remote code. If the form asks about the optional camera, note that the photo and the user's own Google Gemini key go only to Google Gemini when the user takes a photo, and the key is saved only on the device.
+2. Permission justification: write "No permissions are requested." The camera button opens the device camera through the browser's normal camera prompt on the page, and falls back to a photo picker. The manifest asks for no camera permission.
+3. Data usage: pick the answers that say the item collects no user data and uses no remote code. If the form asks about the optional camera, note that the photo and the user's own Google Gemini key go only to Google Gemini when the user takes a photo, and the key and saved foods stay only on the device.
 4. Privacy policy URL: leave empty, or paste the Still Good site link.
 
 Needs from you: the answers above. They are true for this package.
@@ -74,16 +74,17 @@ Needs from you: the Submit click. Review can take a few hours to a few days. Wat
 2. Open `chrome://extensions` in Chrome.
 3. Turn on Developer mode.
 4. Click Load unpacked and pick the unzipped folder.
-5. Click the Still Good icon in the toolbar. Search cooked chicken.
-6. Turn off the internet and reload the app tab. Search should still work.
+5. Click the Still Good icon in the toolbar. Search cooked chicken, then open My fridge and the quiz.
+6. Turn off the internet and reload the app tab. Search, My fridge and the quiz should still work.
 
 Needs from you: a desktop Chrome browser and a few clicks.
 
 ## 8. When you want to update later
 
-1. Change the files in the `still-good/` folder.
-2. Raise `version` in `still-good/manifest.json`, for example from `1.0.0` to `1.0.1`.
-3. Rebuild the zip from inside `still-good/` with the same file list.
-4. Upload the new zip on the item page in the dashboard and submit again.
+1. Change the site files (`index.html`, `style.css`, `app.js`, `sw.js`).
+2. Raise `CACHE_VERSION` in `sw.js` (now `still-good-v10`) so phones pick up the new files.
+3. Raise `version` in `manifest.json` (now `1.4.0`), for example from `1.4.0` to `1.5.0`.
+4. Rebuild the zip from the site files with the same 15 file names listed in `LISTING.md`.
+5. Upload the new zip on the item page in the dashboard and submit again.
 
 Needs from you: the dashboard steps. The code changes can be done by the coding agent.
