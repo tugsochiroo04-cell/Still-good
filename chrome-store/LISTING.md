@@ -96,12 +96,12 @@ Extra images in the workspace (not for upload, same screens):
 
 ## Upload package
 
-`chrome-store/still-good-chrome.zip` (55,981 bytes, about 55 KB, 20 files).
+`chrome-store/still-good-chrome.zip` (49,781 bytes, about 49 KB, 15 files).
 
 The zip holds the whole app, so it works fully offline:
 
-- `index.html`, `style.css`, `style-extra.css`
-- `foods.js`, `foods-extra.js`, `foods-extra2.js`, `foods-extra3.js`, `foods-extra4.js`
+- `index.html`, `style.css`
+- `foods-all.js` (all 124 foods and 5 safety checks in one file)
 - `app.js`, `sw.js`
 - `manifest.webmanifest`, `icon.svg`, `icon-16.png`, `icon-32.png`, `icon-48.png`, `icon-128.png`, `icon-192.png`, `icon-512.png`
 - `manifest.json`, `background.js`

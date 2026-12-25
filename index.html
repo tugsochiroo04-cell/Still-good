@@ -5,14 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Is it still good? — Food safety answers in plain English</title>
 <meta name="description" content="Type a food and get a straight answer: eat it, eat it soon, or throw it out. Free, private, and works offline.">
-<meta name="theme-color" content="#f7f0df" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141f1a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f1e4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111c17" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="style-extra.css">
 </head>
 <body id="top">
 <a class="sr-only" href="#food-search">Skip to the food search</a>
@@ -66,7 +65,7 @@ Hero: one search box, first screen
 id="food-search"
 name="food"
 type="search"
-placeholder="Try “cooked rice”, “chicken”, or “milk”"
+placeholder="Try “rice” or “chicken”"
 autocomplete="off"
 autocapitalize="off"
 autocorrect="off"
@@ -84,14 +83,10 @@ aria-describedby="search-note"
 <p class="search-note" id="search-note" aria-live="polite"></p>
 </div>
 <div class="popular" id="popular" aria-label="Popular questions">
-<span class="popular__label">Popular:</span>
 <button class="chip" type="button" data-query="Cooked rice"><span class="chip__emoji" aria-hidden="true">🍚</span>Cooked rice</button>
 <button class="chip" type="button" data-query="Chicken"><span class="chip__emoji" aria-hidden="true">🍗</span>Chicken</button>
 <button class="chip" type="button" data-query="Milk"><span class="chip__emoji" aria-hidden="true">🥛</span>Milk</button>
-<button class="chip" type="button" data-query="Leftover chicken"><span class="chip__emoji" aria-hidden="true">🍗</span>Leftover chicken</button>
-<button class="chip" type="button" data-query="Cut fruit"><span class="chip__emoji" aria-hidden="true">🍉</span>Cut fruit</button>
 <button class="chip" type="button" data-query="Pizza"><span class="chip__emoji" aria-hidden="true">🍕</span>Pizza</button>
-<button class="chip" type="button" data-query="Salad"><span class="chip__emoji" aria-hidden="true">🥗</span>Salad</button>
 </div>
 <button class="browse-link" type="button" data-action="browse">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h6.5a2 2 0 0 1 2 2V19a2 2 0 0 0-2-2H4zM20 5.5h-6.5a2 2 0 0 0-2 2V19a2 2 0 0 1 2-2H20z"/></svg>
@@ -99,30 +94,6 @@ Browse all <span data-food-count>124</span> foods
 </button>
 </div>
 <div class="hero__side">
-<div class="hero-art" aria-hidden="true">
-<div class="hero-art__blob"></div>
-<div class="hero-art__ring"></div>
-<div class="plate"><span class="plate__q">?</span></div>
-<div class="fact fact--rice">
-<div class="fact__inner">
-<span class="fact__emoji">🍚</span>
-<span class="fact__text"><span class="fact__name">Cooked rice</span><span class="fact__value">1 day in the fridge</span></span>
-</div>
-</div>
-<div class="fact fact--milk">
-<div class="fact__inner">
-<span class="fact__emoji">🥛</span>
-<span class="fact__text"><span class="fact__name">Milk</span><span class="fact__value">until the date, if cold</span></span>
-</div>
-</div>
-<div class="fact fact--pizza">
-<div class="fact__inner">
-<span class="fact__emoji">🍕</span>
-<span class="fact__text"><span class="fact__name">Leftover pizza</span><span class="fact__value">3–4 days in the fridge</span></span>
-</div>
-</div>
-<p class="art-stamp"><span>House rule</span>When in doubt, throw it out.</p>
-</div>
 <div class="result" id="result" aria-live="polite" aria-atomic="true">
 <!-- The same idle card is rendered by JavaScript on first load. -->
 <article class="answer answer--idle">
@@ -256,11 +227,7 @@ Browse-all dialog
 <div class="browse__body" id="browse-body"></div>
 </div>
 </dialog>
-<script src="foods.js"></script>
-<script src="foods-extra.js"></script>
-<script src="foods-extra2.js"></script>
-<script src="foods-extra3.js"></script>
-<script src="foods-extra4.js"></script>
-<script src="app.js"></script>
+<script src="foods-all.js" defer></script>
+<script src="app.js" defer></script>
 </body>
 </html>

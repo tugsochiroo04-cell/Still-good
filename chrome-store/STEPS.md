@@ -4,7 +4,7 @@ Do these steps in order. Steps 1 and 2 can only be done by you, because they nee
 
 Files you need are in this folder:
 
-- `still-good-chrome.zip` (the upload package, 55,981 bytes)
+- `still-good-chrome.zip` (the upload package, 49,781 bytes)
 - `icon-128.png` and `icon-512.png`
 - `screenshots/screenshot-1.jpg`, `screenshot-2.jpg`, `screenshot-3.jpg`
 - `LISTING.md` (all listing text to copy)

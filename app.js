@@ -376,16 +376,7 @@ function setNote(html) {
 els.note.innerHTML = html || "";
 }
 function swapIn(html) {
-const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 els.result.innerHTML = html;
-if (reducedMotion) return;
-const card = els.result.querySelector(".answer");
-if (card) {
-card.classList.add("swap");
-card.addEventListener("animationend", function (event) {
-if (event.target === card) card.classList.remove("swap");
-});
-}
 }
 function render(options) {
 const opts = options || {};
@@ -457,14 +448,11 @@ scrollToResult();
 }
 }
 function scrollToResult() {
-const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const rect = els.result.getBoundingClientRect();
-const viewport = window.innerHeight || document.documentElement.clientHeight;
-const fullyVisible = rect.top >= 8 && rect.bottom <= viewport - 8;
-if (fullyVisible) return;
-els.result.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+/* Jump straight to the card. This stays quick on slower phones. */
+els.result.scrollIntoView({ block: "start" });
 }
 function setQuery(value, options) {
+clearTimeout(renderTimer);
 els.input.value = value;
 render(options || {});
 }
@@ -494,6 +482,7 @@ setNote("Copy the link from the address bar to share this answer.");
 }
 }
 /* ---------- Browse dialog ---------- */
+let browseBuilt = false;
 function buildBrowseList() {
 const html = GROUP_ORDER.map(function (group) {
 const foods = FOODS.filter(function (food) { return food.group === group; });
@@ -517,8 +506,10 @@ return (
 );
 }).join("");
 els.browseBody.innerHTML = html + '<p class="browse__foot">Tap any food to see its answer.</p>';
+browseBuilt = true;
 }
 function openBrowse() {
+if (!browseBuilt) buildBrowseList();
 if (typeof els.browseDialog.showModal === "function") {
 if (!els.browseDialog.open) els.browseDialog.showModal();
 } else {
@@ -535,11 +526,15 @@ els.browseDialog.removeAttribute("open");
 }
 }
 /* ---------- Events ---------- */
+/* Wait for a short pause in typing so slow phones do one render, not one per key. */
+let renderTimer = 0;
 els.input.addEventListener("input", function () {
-render();
+clearTimeout(renderTimer);
+renderTimer = setTimeout(render, 90);
 });
 els.form.addEventListener("submit", function (event) {
 event.preventDefault();
+clearTimeout(renderTimer);
 if (els.input.value.trim()) {
 render({ scroll: true });
 } else {
@@ -547,6 +542,7 @@ els.input.focus();
 }
 });
 els.clear.addEventListener("click", function () {
+clearTimeout(renderTimer);
 els.input.value = "";
 render();
 els.input.focus();
@@ -608,7 +604,6 @@ window.addEventListener("pageshow", function () {
 if (els.input.value.trim()) render();
 });
 /* ---------- Start ---------- */
-buildBrowseList();
 els.clear.hidden = true;
 let startQuery = "";
 let startBrowse = false;
