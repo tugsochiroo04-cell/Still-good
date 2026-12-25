@@ -1,7 +1,7 @@
 /* Offline helper for "Is it still good?"
    Cache-first for this small static site. Bump CACHE_VERSION when you publish
    changes so phones pick up the new files. */
-const CACHE_VERSION = "still-good-v5";
+const CACHE_VERSION = "still-good-v6";
 const ASSETS = [
   "./",
   "./index.html",
@@ -14,7 +14,9 @@ const ASSETS = [
   "./foods-extra4.js",
   "./app.js",
   "./manifest.webmanifest",
-  "./icon.svg"
+  "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {

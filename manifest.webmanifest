@@ -1,7 +1,7 @@
 {
-  "name": "Is it still good?",
-  "short_name": "Still good?",
-  "description": "Type a food and get a straight answer: eat it, eat it soon, or throw it out.",
+  "name": "Still Good",
+  "short_name": "Still Good",
+  "description": "Type a food and get a plain answer: eat it, eat it soon, or throw it out. Works offline.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,10 +9,22 @@
   "theme_color": "#f7f0df",
   "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "shortcuts": [
