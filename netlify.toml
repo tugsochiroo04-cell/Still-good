@@ -1,0 +1,16 @@
+# Netlify settings for the Still Good site.
+# The site is plain static files in the still-good folder. No build step is needed.
+[build]
+  publish = "still-good"
+  command = ""
+
+# Always check for a new service worker so phones get the latest files.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
