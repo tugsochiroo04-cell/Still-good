@@ -171,7 +171,7 @@ svg{display:block}
 .answer__head{gap:18px;margin-top:20px}
 .answer__emoji{width:66px;height:66px;border-radius:18px;font-size:2.25rem}
 .answer__summary{font-size:1.2rem;margin:20px 0}
-.storage{grid-template-columns:repeat(2,minmax(0,1fr));padding:4px 20px}
+.storage{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));padding:4px 20px}
 .storage__row{padding:15px 0;border-bottom:0}
 .storage__row + .storage__row{padding-left:20px;border-left:1px dashed rgba(23,50,40,0.24)}
 .legend{padding:26px 24px}

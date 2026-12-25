@@ -29,6 +29,7 @@ clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=
 trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M9 7V4.8h6V7M7 7l.8 12h8.4L17 7M10 11v5M14 11v5"/></svg>',
 spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>',
 fridge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="3" width="13" height="18" rx="2.2"/><path d="M5.5 10h13M9 6.2v2M9 13v3"/></svg>',
+freezer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2v17.6M4.4 7.6l15.2 8.8M19.6 7.6 4.4 16.4M12 6.6 9.9 4.8M12 6.6l2.1-1.8M12 17.4l-2.1 1.8M12 17.4l2.1 1.8"/></svg>',
 room: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1 5.5 18.5"/></svg>',
 bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 18h5.6M10 21h4M12 3a6.2 6.2 0 0 0-3.5 11.3c.7.5 1.1 1.2 1.1 2V17h4.8v-.7c0-.8.4-1.5 1.1-2A6.2 6.2 0 0 0 12 3z"/></svg>',
 doubt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.6 2.6 0 1 1 4 2.2c-.9.6-1.6 1.1-1.6 2.2"/><circle cx="12" cy="17.1" r=".9" fill="currentColor" stroke="none"/></svg>',
@@ -363,7 +364,8 @@ return (
 '<p class="answer__summary">' + escapeHtml(food.summary) + "</p>" +
 '<dl class="storage">' +
 '<div class="storage__row"><dt>' + ICONS.fridge + "Fridge</dt><dd>" + escapeHtml(food.fridge) + "</dd></div>" +
-'<div class="storage__row"><dt>' + ICONS.room + "Room temperature</dt><dd>" + escapeHtml(food.room) + "</dd></div>" +
+(food.freezer ? '<div class="storage__row"><dt>' + ICONS.freezer + "Freezer</dt><dd>" + escapeHtml(food.freezer) + "</dd></div>" : "") +
+(food.room ? '<div class="storage__row"><dt>' + ICONS.room + "Room temperature</dt><dd>" + escapeHtml(food.room) + "</dd></div>" : "") +
 "</dl>" +
 '<p class="tip"><span class="tip__icon" aria-hidden="true">' + ICONS.bulb + "</span><span><strong>Good to know:</strong> " + escapeHtml(food.tip) + "</span></p>" +
 doubtMarkup() +

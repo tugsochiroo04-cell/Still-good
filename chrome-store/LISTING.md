@@ -27,7 +27,7 @@ Each answer shows:
 - How long it can sit at room temperature
 - One simple tip to keep it safe
 
-It covers 124 foods and 5 quick safety checks. You can also browse the full list, check foods you looked at recently, and share a link to any answer.
+It covers 159 foods and 5 quick safety checks. Each food has its own fridge time, and a freezer time where it helps. You can also browse the full list, check foods you looked at recently, and share a link to any answer.
 
 Still Good works offline after the first visit. There is no account, no sign up, no ads, and no tracking. Your recent foods are saved only on your own device.
 
@@ -96,12 +96,12 @@ Extra images in the workspace (not for upload, same screens):
 
 ## Upload package
 
-`chrome-store/still-good-chrome.zip` (49,781 bytes, about 49 KB, 15 files).
+`chrome-store/still-good-chrome.zip` (53,825 bytes, about 53 KB, 15 files).
 
 The zip holds the whole app, so it works fully offline:
 
 - `index.html`, `style.css`
-- `foods-all.js` (all 124 foods and 5 safety checks in one file)
+- `foods-all.js` (all 159 foods and 5 safety checks in one file)
 - `app.js`, `sw.js`
 - `manifest.webmanifest`, `icon.svg`, `icon-16.png`, `icon-32.png`, `icon-48.png`, `icon-128.png`, `icon-192.png`, `icon-512.png`
 - `manifest.json`, `background.js`
