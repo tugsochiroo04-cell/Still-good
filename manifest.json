@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Still Good",
   "short_name": "Still Good",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Type a food and get a plain answer: eat it, eat it soon, or throw it out. Works offline. No account, no tracking.",
   "icons": {
     "16": "icon-16.png",

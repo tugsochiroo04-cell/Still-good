@@ -4,7 +4,7 @@ Do these steps in order. Steps 1 and 2 can only be done by you, because they nee
 
 Files you need are in this folder:
 
-- `still-good-chrome.zip` (the upload package, 53,825 bytes)
+- `still-good-chrome.zip` (the upload package, 58203 bytes, about 57 KB)
 - `icon-128.png` and `icon-512.png`
 - `screenshots/screenshot-1.jpg`, `screenshot-2.jpg`, `screenshot-3.jpg`
 - `LISTING.md` (all listing text to copy)
@@ -53,8 +53,8 @@ Needs from you: only clicks and file picks. The files are in this folder.
 ## 5. Fill in the Privacy tab
 
 1. Single purpose: paste the single purpose line from `LISTING.md`.
-2. Permission justification: write "No permissions are requested."
-3. Data usage: pick the answers that say the item collects no user data and uses no remote code.
+2. Permission justification: write "No permissions are requested." The camera button uses a normal file picker, so it needs no camera permission.
+3. Data usage: pick the answers that say the item collects no user data and uses no remote code. If the form asks about the optional camera, note that the photo and the user's own Google Gemini key go only to Google Gemini when the user takes a photo, and the key is saved only on the device.
 4. Privacy policy URL: leave empty, or paste the Still Good site link.
 
 Needs from you: the answers above. They are true for this package.

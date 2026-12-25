@@ -40,6 +40,11 @@ share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=
 download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5l4.5 4.5 4.5-4.5M5 19.5h14"/></svg>'
 };
 const RECENT_KEY = "still-good:recent-foods";
+const KEY_STORAGE = "still-good:gemini-key";
+const MODEL_STORAGE = "still-good:gemini-model";
+const DEFAULT_MODEL = "gemini-3.8-flash";
+const FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-helium"];
+const PHOTO_PROMPT = "You name food for a food-safety app. Look at this photo and reply with the food name only, in 1 to 4 common English words. Add raw, cooked or opened after the name if you can see it. Do not write any other words. If you cannot see a food, reply: unknown";
 const els = {
 input: document.getElementById("food-search"),
 form: document.getElementById("search-form"),
@@ -49,7 +54,16 @@ hero: document.getElementById("hero"),
 result: document.getElementById("result"),
 popular: document.getElementById("popular"),
 browseDialog: document.getElementById("browse-dialog"),
-browseBody: document.getElementById("browse-body")
+browseBody: document.getElementById("browse-body"),
+cameraBtn: document.getElementById("camera-btn"),
+cameraInput: document.getElementById("camera-input"),
+cameraNote: document.getElementById("camera-note"),
+settingsBox: document.getElementById("settings-box"),
+keyInput: document.getElementById("key-input"),
+keySave: document.getElementById("key-save"),
+keyClear: document.getElementById("key-clear"),
+keyStatus: document.getElementById("key-status"),
+modelInput: document.getElementById("model-input")
 };
 /* ---------- Small helpers ---------- */
 function slugify(text) {
@@ -317,6 +331,7 @@ action +
 "</div>" +
 relatedMarkup(opts.suggestions || [], opts.suggestionLabel || "Closest foods:") +
 relatedMarkup(opts.recent || [], "Recently checked:") +
+(opts.extra || "") +
 doubtMarkup() +
 "</article>"
 );
@@ -527,10 +542,301 @@ if (els.browseDialog.open) els.browseDialog.close();
 els.browseDialog.removeAttribute("open");
 }
 }
+/* ---------- Camera: photo to Gemini, then the normal food lookup ---------- */
+let cameraBusy = false;
+function clearCameraNote() {
+if (!els.cameraNote) return;
+els.cameraNote.hidden = true;
+els.cameraNote.innerHTML = "";
+}
+function setCameraNote(html) {
+if (!els.cameraNote) return;
+els.cameraNote.innerHTML = html;
+els.cameraNote.hidden = false;
+}
+function getKey() {
+try {
+return (window.localStorage.getItem(KEY_STORAGE) || "").trim();
+} catch (error) {
+return "";
+}
+}
+function saveKey(value) {
+try {
+if (value) window.localStorage.setItem(KEY_STORAGE, value);
+else window.localStorage.removeItem(KEY_STORAGE);
+return true;
+} catch (error) {
+return false;
+}
+}
+function getModel() {
+try {
+return (window.localStorage.getItem(MODEL_STORAGE) || "").trim() || DEFAULT_MODEL;
+} catch (error) {
+return DEFAULT_MODEL;
+}
+}
+function saveModel(value) {
+try {
+if (value) window.localStorage.setItem(MODEL_STORAGE, value);
+else window.localStorage.removeItem(MODEL_STORAGE);
+} catch (error) {
+/* Private mode: the default model still works. */
+}
+}
+function openSettings() {
+if (els.settingsBox) {
+els.settingsBox.open = true;
+els.settingsBox.scrollIntoView({ block: "center" });
+}
+}
+function keyHintText() {
+return 'Add your free camera key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> in Camera and settings below, then tap the camera again. Or type the food.';
+}
+/* Shrink the photo on the phone first: long side 512 px, JPEG quality 0.7. */
+function shrinkImage(file) {
+return new Promise(function (resolve, reject) {
+const url = URL.createObjectURL(file);
+const img = new Image();
+img.onload = function () {
+try {
+const srcW = img.naturalWidth || img.width;
+const srcH = img.naturalHeight || img.height;
+const long = Math.max(srcW, srcH);
+if (!long) throw new Error("decode");
+const scale = Math.min(1, 512 / long);
+const w = Math.max(1, Math.round(srcW * scale));
+const h = Math.max(1, Math.round(srcH * scale));
+const canvas = document.createElement("canvas");
+canvas.width = w;
+canvas.height = h;
+const ctx = canvas.getContext("2d");
+ctx.drawImage(img, 0, 0, w, h);
+const dataUrl = canvas.toDataURL("image/jpeg", 0.7);
+URL.revokeObjectURL(url);
+const comma = dataUrl.indexOf(",");
+if (comma === -1) throw new Error("encode");
+resolve(dataUrl.slice(comma + 1));
+} catch (error) {
+URL.revokeObjectURL(url);
+reject(error);
+}
+};
+img.onerror = function () {
+URL.revokeObjectURL(url);
+reject(new Error("decode"));
+};
+img.src = url;
+});
+}
+/* One call to Gemini. Resolves with { status, text } so the caller can pick a gentle message. */
+function askGemini(base64, key, model) {
+const controller = typeof AbortController === "function" ? new AbortController() : null;
+const timer = setTimeout(function () {
+if (controller) controller.abort();
+}, 25000);
+const body = JSON.stringify({
+contents: [{ parts: [
+{ text: PHOTO_PROMPT },
+{ inline_data: { mime_type: "image/jpeg", data: base64 } }
+] }],
+generationConfig: { temperature: 0, maxOutputTokens: 40 }
+});
+return fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
+method: "POST",
+headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+body: body,
+signal: controller ? controller.signal : undefined
+}).then(function (response) {
+clearTimeout(timer);
+if (!response.ok) return { status: response.status, text: "" };
+return response.json().then(function (data) {
+let text = "";
+try {
+const parts = data.candidates[0].content.parts || [];
+text = parts.map(function (part) { return part.text || ""; }).join(" ");
+} catch (error) {
+text = "";
+}
+return { status: response.status, text: text };
+});
+}, function (error) {
+clearTimeout(timer);
+throw error;
+});
+}
+/* Try the chosen model first. Use the fallback models on 404 or 503. */
+function askWithFallback(base64, key) {
+const chosen = getModel();
+const models = [chosen].concat(FALLBACK_MODELS.filter(function (name) { return name !== chosen; }));
+let index = 0;
+function next() {
+if (index >= models.length) return Promise.resolve({ status: 503, text: "" });
+const model = models[index++];
+return askGemini(base64, key, model).then(function (result) {
+if (result.status === 404 || result.status === 503) return next();
+return result;
+});
+}
+return next();
+}
+function cleanFoodName(text) {
+let name = String(text || "").split(/\r?\n/)[0] || "";
+name = name.replace(/^(?:food(?:\s*name)?|it(?:'s| is)|this is)\s*[:\-]?\s*/i, "");
+name = name.replace(/^[\s"'*`\-]+|[\s"'*`.\-]+$/g, "");
+name = name.replace(/\s+/g, " ");
+if (name.length > 60) name = name.slice(0, 60).replace(/\s+\S*$/, "");
+return name;
+}
+function isUnclear(name) {
+return !name || /^(unknown|no food|not a food|none|n\/a|cannot tell|can't tell|unclear)\b/i.test(name);
+}
+function showKeyHint() {
+setCameraNote(keyHintText());
+openSettings();
+}
+function photoFallbackChips(name) {
+return (
+'<div class="related related--photo">' +
+'<button class="chip" type="button" data-action="focus-search">' + ICONS.search + "Type it instead</button>" +
+(name ? '<button class="chip" type="button" data-action="type-instead" data-name="' + escapeHtml(name) + '">Use “' + escapeHtml(name) + '”</button>' : "") +
+"</div>"
+);
+}
+function showPhotoError(kind, message) {
+clearTimeout(renderTimer);
+const titles = {
+key: "That camera key did not work.",
+busy: "The camera is busy.",
+unclear: "We could not read that photo.",
+offline: "You are offline.",
+net: "The camera could not connect."
+};
+const labels = {
+key: "Key problem",
+busy: "Camera busy",
+unclear: "Photo unclear",
+offline: "Offline",
+net: "Connection"
+};
+setCameraNote(escapeHtml(message));
+swapIn(idleCard({
+pillLabel: labels[kind] || "Camera",
+pillIcon: "search",
+mark: "?",
+title: titles[kind] || "The camera did not work.",
+body: message,
+hideActions: true,
+extra: photoFallbackChips("")
+}));
+els.result.scrollIntoView({ block: "start" });
+}
+function showPhotoMatch(name) {
+const search = searchFoods(name);
+if (search.results.length) {
+const best = search.results[0];
+setQuery(best.entry.name, { scroll: true });
+setCameraNote("From your photo, we think this is <strong>" + escapeHtml(best.entry.name) + "</strong>.");
+return;
+}
+const suggestions = suggestFoods(name);
+clearTimeout(renderTimer);
+els.input.value = "";
+els.clear.hidden = true;
+els.hero.classList.toggle("has-result", true);
+syncUrl("");
+setNote("");
+swapIn(idleCard({
+pillLabel: "From your photo",
+pillIcon: "search",
+mark: "?",
+title: "We don’t have “" + name + "” in our list.",
+body: suggestions.length
+? "We think your photo shows this food, but it is not in the list yet. Pick a close food below, or search the list."
+: "We think your photo shows this food, but it is not in the list yet. Try a simpler name, or browse the list.",
+buttonLabel: "Browse all " + FOOD_COUNT + " foods",
+suggestions: suggestions,
+suggestionLabel: "Closest foods:",
+extra: photoFallbackChips(name)
+}));
+setCameraNote("We think your photo shows <strong>" + escapeHtml(name) + "</strong>. Pick a close food, or type it yourself.");
+els.result.scrollIntoView({ block: "start" });
+}
+function handlePhoto(file) {
+if (cameraBusy || !file) return;
+if (navigator.onLine === false) {
+setCameraNote("You are offline. The camera needs the internet. Type the food instead.");
+return;
+}
+const key = getKey();
+if (!key) {
+showKeyHint();
+return;
+}
+cameraBusy = true;
+if (els.cameraBtn) els.cameraBtn.classList.add("is-busy");
+clearCameraNote();
+clearTimeout(renderTimer);
+swapIn(idleCard({
+pillLabel: "Looking at your photo",
+mark: "…",
+markClass: true,
+title: "One moment.",
+body: "We are naming the food in your photo, then we will check the list.",
+hideActions: true
+}));
+els.result.scrollIntoView({ block: "start" });
+shrinkImage(file).then(function (base64) {
+if (navigator.onLine === false) throw new Error("offline");
+return askWithFallback(base64, key);
+}).then(function (result) {
+cameraBusy = false;
+if (els.cameraBtn) els.cameraBtn.classList.remove("is-busy");
+const status = result.status;
+if (status === 400 || status === 401 || status === 403) {
+showPhotoError("key", "That camera key did not work. Check your key in Camera and settings, or type the food instead.");
+return;
+}
+if (status === 429 || status === 503 || status === 500) {
+showPhotoError("busy", "The camera service is busy right now. Try again in a minute, or type the food instead.");
+return;
+}
+if (status < 200 || status >= 300) {
+showPhotoError("busy", "The camera could not name this food right now. Type the food instead, or try again.");
+return;
+}
+const name = cleanFoodName(result.text);
+if (isUnclear(name)) {
+showPhotoError("unclear", "We could not tell what food is in this photo. Try a closer photo in good light, or type the food instead.");
+return;
+}
+showPhotoMatch(name);
+}).catch(function (error) {
+cameraBusy = false;
+if (els.cameraBtn) els.cameraBtn.classList.remove("is-busy");
+const offline = (error && error.message === "offline") || navigator.onLine === false;
+if (offline) {
+showPhotoError("offline", "You are offline. The camera needs the internet. Type the food instead.");
+} else if (error && error.name === "AbortError") {
+showPhotoError("busy", "That took too long. Check your connection and try again, or type the food instead.");
+} else if (error && (error.message === "decode" || error.message === "encode")) {
+showPhotoError("unclear", "We could not open that photo. Try taking it again, or type the food instead.");
+} else {
+showPhotoError("net", "The camera could not reach the internet. Check your connection and try again, or type the food instead.");
+}
+});
+}
+function refreshSettings() {
+if (els.keyInput) els.keyInput.value = "";
+if (els.modelInput) els.modelInput.value = getModel();
+if (els.keyStatus) els.keyStatus.textContent = getKey() ? "A key is saved on this phone." : "";
+}
 /* ---------- Events ---------- */
 /* Wait for a short pause in typing so slow phones do one render, not one per key. */
 let renderTimer = 0;
 els.input.addEventListener("input", function () {
+clearCameraNote();
 clearTimeout(renderTimer);
 renderTimer = setTimeout(render, 90);
 });
@@ -553,6 +859,7 @@ els.input.focus();
 document.addEventListener("click", function (event) {
 const queryButton = event.target.closest("[data-query]");
 if (queryButton) {
+clearCameraNote();
 setQuery(queryButton.dataset.query, { scroll: true });
 return;
 }
@@ -567,6 +874,18 @@ closeBrowse();
 pickRandomFood();
 } else if (action === "share") {
 shareAnswer();
+} else if (action === "open-settings") {
+openSettings();
+} else if (action === "focus-search") {
+clearCameraNote();
+els.input.scrollIntoView({ block: "center" });
+els.input.focus();
+} else if (action === "type-instead") {
+clearCameraNote();
+els.input.value = actionButton.dataset.name || "";
+render();
+els.input.scrollIntoView({ block: "center" });
+els.input.focus();
 }
 return;
 }
@@ -605,6 +924,55 @@ render();
 window.addEventListener("pageshow", function () {
 if (els.input.value.trim()) render();
 });
+/* ---------- Camera controls and key box ---------- */
+if (els.cameraBtn && els.cameraInput) {
+els.cameraBtn.addEventListener("click", function () {
+if (cameraBusy) return;
+if (navigator.onLine === false) {
+setCameraNote("You are offline. The camera needs the internet. Type the food instead.");
+return;
+}
+if (!getKey()) {
+showKeyHint();
+return;
+}
+clearCameraNote();
+els.cameraInput.value = "";
+els.cameraInput.click();
+});
+els.cameraInput.addEventListener("change", function () {
+const file = els.cameraInput.files && els.cameraInput.files[0];
+els.cameraInput.value = "";
+if (file) handlePhoto(file);
+});
+}
+if (els.keySave) {
+els.keySave.addEventListener("click", function () {
+const value = els.keyInput ? els.keyInput.value.trim() : "";
+const model = els.modelInput ? (els.modelInput.value.trim() || DEFAULT_MODEL) : DEFAULT_MODEL;
+saveModel(els.modelInput ? els.modelInput.value.trim() : "");
+if (els.modelInput) els.modelInput.value = model;
+if (!value) {
+if (els.keyStatus) els.keyStatus.textContent = "Paste your key in the box first.";
+return;
+}
+if (saveKey(value)) {
+if (els.keyInput) els.keyInput.value = "";
+clearCameraNote();
+if (els.keyStatus) els.keyStatus.textContent = "Saved on this phone.";
+} else {
+if (els.keyStatus) els.keyStatus.textContent = "This browser did not let us save the key. Check that private mode is off.";
+}
+});
+}
+if (els.keyClear) {
+els.keyClear.addEventListener("click", function () {
+saveKey("");
+if (els.keyInput) els.keyInput.value = "";
+if (els.keyStatus) els.keyStatus.textContent = "Key removed from this phone.";
+});
+}
+refreshSettings();
 /* ---------- Start ---------- */
 els.clear.hidden = true;
 let startQuery = "";
