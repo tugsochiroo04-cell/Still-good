@@ -69,7 +69,7 @@ Still Good collects no data. Nothing is sent anywhere.
 - The app works offline, so it makes no network calls after the first load.
 
 If the dashboard asks for a privacy policy link, you can leave it empty, or use the help page:
-https://tugsochiroo04.github.io/Still-good/
+https://tugsochiroo04-cell.github.io/Still-good/
 
 In the data usage section, answer:
 
