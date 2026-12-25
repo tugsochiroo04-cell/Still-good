@@ -1,7 +1,7 @@
 {
   "name": "Still Good",
   "short_name": "Still Good",
-  "description": "Type a food or scan a photo and get a plain answer. Save foods to My fridge, take the quiz, and use it offline.",
+  "description": "Type a food or scan a photo, a date or a barcode and get a plain answer. Save foods to My fridge, take the quiz, and use it offline.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -29,19 +29,28 @@
   ],
   "shortcuts": [
     {
-      "name": "Check cooked chicken",
-      "short_name": "Chicken",
-      "url": "./?q=Cooked%20chicken"
+      "name": "Camera",
+      "short_name": "Camera",
+      "url": "./?open=camera",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "Check cooked rice",
-      "short_name": "Rice",
-      "url": "./?q=Cooked%20rice"
+      "name": "My fridge",
+      "short_name": "My fridge",
+      "url": "./?open=fridge",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Browse all foods",
       "short_name": "Browse",
-      "url": "./?browse=1"
+      "url": "./?browse=1",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Food safety quiz",
+      "short_name": "Quiz",
+      "url": "./?open=quiz",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

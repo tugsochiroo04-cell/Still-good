@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Is it still good? — Food safety answers in plain English</title>
-<meta name="description" content="Type a food or snap a photo and get a straight answer: eat it, eat it soon, or throw it out. My fridge list, quiz, power cut helper. Free, and works offline.">
+<meta name="description" content="Type a food or snap a photo and get a straight answer: eat it, eat it soon, or throw it out. Scan a date or a barcode, save foods to My fridge, take the quiz, and use it offline.">
 <meta name="theme-color" content="#f3f1e4" id="theme-color">
 <meta name="color-scheme" content="light dark">
-<script>try{var t=localStorage.getItem("still-good:theme")||"auto";var d=t==="dark"||(t==="auto"&&window.matchMedia("(prefers-color-scheme:dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}</script>
+<script>try{var t=localStorage.getItem("still-good:theme")||"auto";var d=t==="dark"||(t==="auto"&&window.matchMedia("(prefers-color-scheme:dark)").matches);document.documentElement.dataset.theme=d?"dark":"light";if(localStorage.getItem("still-good:text-size")==="big")document.documentElement.dataset.text="big"}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -27,6 +27,11 @@
 </span>
 <span>still good?</span>
 </a>
+<div class="header-tools">
+<button class="settings-btn" id="settings-btn" type="button" aria-label="Settings" title="Settings">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>
+<span>Settings</span>
+</button>
 <button class="install-btn" id="install-btn" type="button" hidden title="Install this page as an app">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5l4.5 4.5 4.5-4.5M5 19.5h14"/></svg>
 Install
@@ -42,6 +47,7 @@ Install
 </svg>
 <span id="offline-pill-text">Works offline</span>
 </span>
+</div>
 </header>
 <main>
 <div class="install-banner wrap" id="install-banner" hidden>
@@ -57,7 +63,7 @@ Hero: one search box, first screen
 <section class="hero wrap" id="hero" aria-labelledby="page-title">
 <div class="hero__copy">
 <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Food safety, minus the guesswork</p>
-<h1 id="page-title">Is it<br><em>still good?<svg class="scribble" viewBox="0 0 320 20" preserveAspectRatio="none" aria-hidden="true"><path d="M5 12.5C60 4 116 17.5 174 9.5C224 3 274 12 315 7.5" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/></svg></em></h1>
+<h1 id="page-title">Is it<br><em>still good?<svg class="scribble" viewBox="0 0 320 20" preserveAspectRatio="none" aria-hidden="true"><path d="M5 18.5C60 10 116 23.5 174 15.5C224 9 274 18 315 13.5" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/></svg></em></h1>
 <p class="hero__lede">Type a food, or snap a photo. Get a <strong>straight answer</strong> in plain English: eat it, eat it soon, or throw it out.</p>
 <div class="search-shell">
 <form class="search" id="search-form" role="search" novalidate>
@@ -86,7 +92,7 @@ aria-describedby="search-note"
 <button class="search__voice" id="voice-btn" type="button" aria-label="Search by voice" title="Search by voice" hidden>
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7"/></svg>
 </button>
-<button class="search__camera" id="camera-btn" type="button" aria-label="Scan a food with the camera" title="Scan a food with the camera">
+<button class="search__camera" id="camera-btn" type="button" aria-label="Open the camera" title="Open the camera">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.2l1.5-2.2h7.6L17.3 7h2.2A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.3"/></svg>
 </button>
 <input class="sr-only" id="camera-input" type="file" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
@@ -109,6 +115,10 @@ aria-describedby="search-note"
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h6.5a2 2 0 0 1 2 2V19a2 2 0 0 0-2-2H4zM20 5.5h-6.5a2 2 0 0 0-2 2V19a2 2 0 0 1 2-2H20z"/></svg>
 Browse all <span data-food-count>159</span> foods
 </button>
+<button class="browse-link" type="button" data-action="open-screen" data-screen="tools">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg>
+All tools
+</button>
 </div>
 <div class="shortcuts" aria-label="Tools">
 <button class="shortcut" type="button" data-action="open-screen" data-screen="fridge">
@@ -128,6 +138,7 @@ Where to keep it
 Quiz
 </button>
 </div>
+<div class="home-cards" id="home-cards" aria-live="polite"></div>
 </div>
 <div class="hero__side">
 <div class="result" id="result" aria-live="polite" aria-atomic="true">
@@ -220,40 +231,6 @@ Short rules
 </article>
 </div>
 </section>
-<!-- ==========================================================
-Camera and settings
-========================================================== -->
-<section class="settings wrap" id="settings" aria-labelledby="settings-title">
-<details class="settings__box" id="settings-box">
-<summary id="settings-title">Camera and settings</summary>
-<div class="settings__body">
-<p class="settings__text">Tap the camera in the search box to scan a food. Still Good asks Google Gemini to name the food, then looks it up in the list. Typing a food never needs a key or the internet.</p>
-<div>
-<label class="settings__label" for="key-input">Camera key (Google Gemini API key)</label>
-<div class="settings__row">
-<input class="settings__input" id="key-input" type="password" placeholder="Paste your free key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="key-privacy">
-<button class="settings__btn" id="key-save" type="button">Save</button>
-<button class="settings__btn settings__btn--ghost" id="key-clear" type="button">Clear</button>
-</div>
-<p class="settings__text">Get a free key at <a class="settings__link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</p>
-</div>
-<div>
-<label class="settings__label" for="model-input">Photo model</label>
-<input class="settings__input" id="model-input" type="text" placeholder="gemini-3.8-flash" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="key-privacy">
-</div>
-<div>
-<span class="settings__label" id="theme-label">Look</span>
-<div class="seg" role="group" aria-labelledby="theme-label">
-<button class="seg__btn" type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
-<button class="seg__btn" type="button" data-theme-set="light" aria-pressed="false">Light</button>
-<button class="seg__btn" type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
-</div>
-</div>
-<p class="settings__status" id="key-status" aria-live="polite"></p>
-<p class="settings__privacy" id="key-privacy">Privacy: your key, your saved foods, your settings and your quiz score stay only on this phone. Your key and the small photo go only to Google Gemini, to name the food. Nothing else is sent. Use “Clear all” in My fridge to erase saved foods.</p>
-</div>
-</details>
-</section>
 <noscript>
 <p class="wrap" style="margin-top:24px;padding:16px 18px;border:1.5px dashed rgba(29,52,42,.3);border-radius:18px;font-size:.92rem;line-height:1.55;">
 The food search needs JavaScript. Please turn it on, then reload this page. The general rules below still apply.
@@ -280,12 +257,13 @@ The food search needs JavaScript. Please turn it on, then reload this page. The 
 <button class="footer-link" type="button" data-action="open-screen" data-screen="power">Power cut helper</button>
 <button class="footer-link" type="button" data-action="open-screen" data-screen="guide">Where to keep it</button>
 <button class="footer-link" type="button" data-action="open-screen" data-screen="quiz">Food safety quiz</button>
-<button class="footer-link" type="button" data-action="open-settings">Camera key and settings</button>
+<button class="footer-link" type="button" data-action="open-screen" data-screen="tools">All tools</button>
+<button class="footer-link" type="button" data-action="open-screen" data-screen="settings">Settings</button>
 </div>
 </div>
 <div class="site-footer__bottom">
-<span>No accounts. No ads. No tracking. Saved foods and your camera key stay on this phone.</span>
-<span>Works offline after your first visit. The camera needs the internet.</span>
+<span>No accounts. No ads. No tracking. Saved foods and your Gemini key stay on this phone.</span>
+<span>Works offline after your first visit. The camera and barcode scan need the internet.</span>
 </div>
 </div>
 </footer>
@@ -307,7 +285,7 @@ Browse-all dialog
 </div>
 </dialog>
 <!-- ==========================================================
-Tool screens: My fridge, power cut, storage guide, quiz
+Tool screens: My fridge, power cut, storage guide, quiz, settings and more
 ========================================================== -->
 <dialog class="browse sheet" id="screen-dialog" aria-labelledby="screen-title">
 <div class="browse__inner">
@@ -324,7 +302,7 @@ Tool screens: My fridge, power cut, storage guide, quiz
 </div>
 </dialog>
 <!-- ==========================================================
-Camera scanner: live view, review, fallback
+Camera scanner: live view, review, fallback, food / date / barcode
 ========================================================== -->
 <div class="scanner" id="scanner" hidden role="dialog" aria-modal="true" aria-labelledby="scanner-title">
 <div class="scanner__inner">
@@ -334,15 +312,29 @@ Camera scanner: live view, review, fallback
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
 </button>
 </div>
+<div class="scanner__modes" role="group" aria-label="Camera mode">
+<button class="scanner__mode" type="button" data-scan-mode="food" aria-pressed="true">Food</button>
+<button class="scanner__mode" type="button" data-scan-mode="date" aria-pressed="false">Scan a date</button>
+<button class="scanner__mode" type="button" data-scan-mode="barcode" aria-pressed="false">Barcode</button>
+</div>
+<div class="scanner__keynote" id="scanner-keynote" hidden>
+<span>Photos need a free Gemini key. You can still take a photo or pick one.</span>
+<button class="scanner__keynote-btn" type="button" data-action="camera-settings">Open settings</button>
+</div>
 <div class="scanner__stage" id="scanner-stage" data-state="live">
 <video class="scanner__video" id="scanner-video" playsinline autoplay muted></video>
-<img class="scanner__preview" id="scanner-preview" alt="Your food photo" hidden>
+<img class="scanner__preview" id="scanner-preview" alt="Your photo" hidden>
 <div class="scanner__guide" id="scanner-guide" aria-hidden="true"><span class="scanner__corners"></span></div>
 <p class="scanner__hint" id="scanner-hint">Center the food, fill the frame</p>
 <div class="scanner__fallback" id="scanner-fallback" hidden>
 <p><strong>Live camera is not available here.</strong></p>
 <p class="scanner__fallback-note">It may be blocked or missing on this device. Use your phone’s photo picker instead.</p>
 <button class="btn" id="scanner-choose" type="button">Choose a photo</button>
+</div>
+<div class="scanner__fallback" id="scanner-barcode-msg" hidden>
+<p><strong id="scanner-barcode-title">This browser cannot scan barcodes.</strong></p>
+<p class="scanner__fallback-note" id="scanner-barcode-note">Use Scan a food, Scan a date, or type the food instead.</p>
+<button class="btn" type="button" data-scan-mode="food">Scan a food</button>
 </div>
 </div>
 <div class="scanner__controls" id="scanner-live-controls">

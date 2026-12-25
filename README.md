@@ -1,6 +1,6 @@
 # Still Good — is it still good?
 
-A free, light food-safety site. Type a food or scan a photo. Get a plain answer: eat it, eat it soon, or throw it out.
+A free, light food-safety site. Type a food, or scan a photo, a date or a barcode. Get a plain answer: eat it, eat it soon, or throw it out.
 
 Live site: https://tugsochiroo04-cell.github.io/Still-good/
 
@@ -8,44 +8,68 @@ No accounts, no ads, no tracking. No libraries, no frameworks, no paid services.
 
 ## Food data
 
-- 159 foods plus 5 quick safety checks, in `foods-all.js`.
+- 159 foods plus 5 quick safety checks, in `foods-all.js`. The data is unchanged in 1.5.0.
 - Each food has a fridge time, a freezer time where it helps, a room time and a tip.
 - Times follow USDA FoodKeeper and FDA / FoodSafety.gov storage charts (fridge at 40°F / 4°C or below, freezer at 0°F / -18°C or below).
+
+## Camera and Settings are separate (new in 1.5.0)
+
+- The **camera button** opens the live viewfinder straight away. The camera screen holds only camera things: Food / Scan a date / Barcode modes, viewfinder, guide frame, shutter, Switch camera, Pick a photo, Close and the review step (Use this photo, Retake, Make it brighter).
+- With no key saved, the camera screen shows one short line and an **Open settings** button, and still lets you take or pick a photo. There is no key box, model box or theme in the camera.
+- A **Settings** gear button sits in the top corner. It opens a real settings screen: Google Gemini key, photo model, theme (Auto / Light / Dark), text size (Normal / Big), reminders, backup and restore, clear my data, and About with the version.
+- The key is typed only in Settings. It lives only in `localStorage` (`still-good:gemini-key`).
+
+## Camera modes
+
+- **Food**: Google Gemini returns short JSON `{ "foods": [ { "name": "...", "confidence": "high|medium|low" } ] }`. The card shows an "I see: ..." line, chips when there are 2 or 3 foods, and closest-food chips plus Type it instead / Use "name" when a name is not in the list.
+- **Scan a date**: Gemini reads the food name and the best before / use by date as JSON `{ "food": "...", "date": "YYYY-MM-DD" }`. The app says "Still good for 5 more days", "Expires today" or "Expired 3 days ago", then shows the normal food card. A plain message appears when the date is not readable.
+- **Barcode**: uses the browser's `BarcodeDetector` when it exists, then looks the code up in Open Food Facts (free, no key, no sign up) at `world.openfoodfacts.org/api/v2/product/<code>.json?fields=product_name,brands`. The product name runs through the normal food lookup. Clear messages when the browser cannot scan barcodes, when offline, when the barcode is not found, and when the lookup fails. The Gemini key is never sent to Open Food Facts.
+- Photo encode: about 640 px on the long side, stepped JPEG quality until the file is at most about 118 KB.
+- Models: `gemini-3.8-flash` first, then `gemini-3.5-flash-lite`, then `gemini-helium` on 404 or 503. The photo model can be changed in Settings.
+- Safety: the shutter and spinner never stick; the stream stops on scan end, page hide and close.
 
 ## What the site does
 
 - Search with typo hints, close-food chips, recent foods, Pick one, share links, and Browse all 159 foods.
-- Browse all: category filter chips, an A to Z jump bar, and the 5 safety checks.
-- Camera scanner: live in-page camera view (rear camera by default), a big shutter button, Switch camera when the phone has a front camera, a guide frame and "Center the food, fill the frame". If the live camera is blocked or missing, the same button falls back to a photo picker.
-- Review step: small preview with Use this photo, Retake, and Make it brighter (canvas filter).
-- Photo size: about 640 px on the long side, stepped JPEG quality until the file is under about 120 KB.
-- Photo answer: Google Gemini returns short JSON `{ "foods": [ { "name": "...", "confidence": "high|medium|low" } ] }`. The card shows an "I see: ..." line, chips when there are 2 or 3 foods, and the usual closest-food chips plus Type it instead / Use "name" when a name is not in the list.
-- Photo models: `gemini-3.8-flash` first, then `gemini-3.5-flash-lite`, then `gemini-helium` on 404 or 503. The model box in settings can change the first one.
-- Camera key: saved only on the phone in localStorage (`still-good:gemini-key`). It is sent only to Google Gemini (`x-goog-api-key` header). Never commit a key.
-- My fridge: save a food with the day you opened or cooked it. Each item shows its own fridge time, a plain countdown (Eat in N days / Eat today / Throw out now), sorting by what to eat first, remove, and Clear all. Saved on the phone only (`still-good:fridge`).
-- Reminders: after saving, pick "1 day before", "On the day" or "No reminder". Uses the phone's notifications when allowed (only while the page is open), and always shows a Today list in My fridge. No server.
-- "I cooked this today": one-tap save on cooked foods. "Save to My fridge" opens a small date picker, default today.
-- Can I refreeze it? A short line on each answer card where it applies.
-- Send as message: copies or shares a short plain-text answer with the link (phone share sheet when present).
-- Voice search: microphone button next to the search box when the browser has the Web Speech API. Hidden when not supported. Typing never depends on it.
+- Browse all: 11 category filter chips, an A to Z jump bar, and the 5 safety checks.
+- Card extras on every food card: a favourite star, "Can I refreeze it?", "How to tell if it is bad", a pet warning where it applies ("Keep away from dogs and cats"), a high-risk note for pregnancy or weak immunity, a reheat line on cooked foods, Save to My fridge, I cooked this today, Send as message, and Report a wrong answer.
+- My fridge: save a food with the day you opened or cooked it. Each item shows its own fridge time, a countdown (Eat in N days / Eat today / Throw out now), a Freeze it button, remove, and Clear all. Saved on the phone only.
+- Freezer list: foods moved with Freeze it, with their freezer time, and Use it / remove.
+- Eat first card: a small home card that shows the next item to eat from My fridge. It hides when My fridge is empty.
+- Reminders: after saving, pick "1 day before", "On the day" or "No reminder". Uses the phone's notifications when allowed (only while the page is open), and always shows a Today list in My fridge.
+- Favourites and Recent scans: the star saves foods; Recent scans keeps the last 20 photo, date and barcode results so you can reopen them.
+- Shopping list (To buy): add, tick and clear items, saved on the phone, with a small home card.
+- Backup and restore: one `SG1-...` text code holds My fridge, the freezer list, favourites, recent scans and the shopping list. Paste it back on a new phone or after clearing data.
+- Text size: Normal or Big, saved on the phone (`still-good:text-size`).
+- Out of the fridge timer: enter the temperature and hours; says safe or throw out with the 2-hour rule above 4°C (40°F) and the 1-hour rule above 32°C (90°F).
+- Reheat helper: 74°C (165°F) all the way through, stir halfway, reheat once only. A short line sits on every cooked food card.
+- Thaw guide: fridge, cold water, microwave, and never on the counter, with rough times.
+- Ate something bad help: calm general advice (fluids, rest, when to see a doctor, and sooner for babies, older people and pregnant people) with a "not medical advice" line. Based on FDA / FoodSafety.gov and WHO general advice, cited in a code comment.
+- Pets screen and High risk foods screen: lists of the foods in our data with pet dangers (chocolate, grapes and raisins, onion and garlic, xylitol, cooked bones, alcohol, caffeine, raw yeast dough) and high-risk notes (deli meat, soft cheese, raw sprouts, raw fish, unpasteurised milk, runny eggs).
+- Food safety myths: 15 common myths, one line each, with sources.
+- Fridge and freezer temperature screen: 4°C / 40°F and -18°C / 0°F, with a note that a cheap fridge thermometer is worth it.
+- Share the app: in Settings > About (share sheet, or copy the link).
+- Report a wrong answer: opens the mail app with a filled subject and body (food name, what the app said, page link), or copies the text if no mail app opens.
 - Power cut helper: 4-hour rule for a closed fridge, full freezer ~48 hours vs half-full ~24 hours, the 40°F / 4°C line, and throw-out / safe-to-keep lists.
 - Where to keep it: one page with fridge, freezer and cupboard lists.
 - Food safety quiz: 10 questions with a short "why" after each answer and a score with Try again.
 - Daily tip: one short tip under the search box, picked by the date. No new requests.
-- Theme: follows the phone's dark setting by default (Auto), or pick Light or Dark in Camera and settings (`still-good:theme`).
-- Install and offline: install hint banner and header button when the browser allows install (hidden when installed or dismissed), an offline badge when there is no internet, and a note that saved foods and the camera key stay on the phone.
-- Offline: service worker `still-good-v10` caches the page, CSS, JS, data and icons. Typing, browse, My fridge and the tool screens work offline. The camera needs the internet.
+- Voice search: microphone button next to the search box when the browser has the Web Speech API. Hidden when not supported.
+- Theme: Auto, Light or Dark, saved on the phone (`still-good:theme`).
+- Install and offline: install hint banner and header button, an offline badge, and a note that saved foods and the key stay on the phone. Slash `/` focuses the search box at any time.
+- App shortcuts: the PWA manifest offers Camera, My fridge, Browse and Quiz on a long press of the app icon (`?open=camera`, `?open=fridge`, `?browse=1`, `?open=quiz`).
+- Offline: service worker `still-good-v11` caches the page, CSS, JS, data and icons. Typing, browse, every tool screen, My fridge, favourites, history, shopping list, backup and restore work offline. The camera, date scan, barcode scan and voice need the internet, and say so clearly.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Page markup, dialogs, scanner overlay, settings |
-| `style.css` | All styles, light and dark (`html[data-theme="dark"]`) |
-| `app.js` | Search, camera scanner, Gemini call, My fridge, quiz, screens, theme, install |
-| `foods-all.js` | Food data (159 foods + 5 checks) |
-| `sw.js` | Service worker, cache `still-good-v10` |
-| `manifest.webmanifest` | Web app manifest for install |
+| `index.html` | Page markup, header gear, home cards, dialogs, scanner overlay with modes |
+| `style.css` | All styles, light and dark (`html[data-theme="dark"]`), big text (`html[data-text="big"]`) |
+| `app.js` | Search, camera modes, Gemini and Open Food Facts calls, fridge, freezer, favourites, history, shop, backup, quiz, all screens, theme, text size, install |
+| `foods-all.js` | Food data (159 foods + 5 checks), unchanged |
+| `sw.js` | Service worker, cache `still-good-v11` |
+| `manifest.webmanifest` | Web app manifest with 4 shortcuts |
 | `manifest.json`, `background.js` | Chrome Web Store wrapper (no new permissions) |
 | `icon*.png`, `icon.svg` | Icons |
 | `netlify.toml` | Netlify static settings (`publish = "."`) |
@@ -58,19 +82,30 @@ No accounts, no ads, no tracking. No libraries, no frameworks, no paid services.
 - `still-good:gemini-key` — optional Google Gemini key
 - `still-good:gemini-model` — optional first photo model
 - `still-good:fridge` — saved foods, dates and reminders
+- `still-good:freezer` — freezer list
+- `still-good:favourites` — starred food ids
+- `still-good:recent-scans` — last 20 photo, date and barcode results
+- `still-good:shopping` — To buy list
 - `still-good:theme` — `auto`, `light` or `dark`
+- `still-good:text-size` — `normal` or `big`
 - `still-good:install-dismissed` — install banner dismissed
 
 ## Privacy
 
-Everything stays on the device except one optional request: if a camera key is saved and the user takes a photo, the key and the small JPEG go only to Google Gemini (`generativelanguage.googleapis.com`) to name the food. Nothing else is sent. Use "Clear all" in My fridge to erase saved foods.
+Everything stays on the device except three optional requests:
+
+1. If a Gemini key is saved and the user takes a photo in Food or Scan a date, the key and the small JPEG go only to Google Gemini (`generativelanguage.googleapis.com`) to name the food or read the date.
+2. In Barcode mode, the barcode number goes to Open Food Facts (`world.openfoodfacts.org`). No key and no personal data is sent.
+3. Voice search uses the browser's own speech service when the microphone button is tapped.
+
+Nothing else is sent. Use "Clear my data" in Settings to erase saved data; "Remove key" erases the key.
 
 ## Release steps
 
 1. Edit the site files at the repo root.
-2. Bump `CACHE_VERSION` in `sw.js` (now `still-good-v10`) so phones pick up new files.
-3. Bump `version` in `manifest.json` (now `1.4.0`) for the Chrome Web Store.
-4. Rebuild the zips from the site files:
+2. Bump `CACHE_VERSION` in `sw.js` (now `still-good-v11`) so phones pick up new files.
+3. Bump `version` in `manifest.json` (now `1.5.0`) for the Chrome Web Store.
+4. Rebuild the zips from `still-good/`:
    - Chrome zip (15 files): `index.html`, `style.css`, `app.js`, `sw.js`, `foods-all.js`, `manifest.webmanifest`, `manifest.json`, `background.js`, `icon.svg`, `icon-16.png`, `icon-32.png`, `icon-48.png`, `icon-128.png`, `icon-192.png`, `icon-512.png`
    - Netlify zip (13 files): the same list without `manifest.json` and `background.js`
 5. Update the sizes in `chrome-store/LISTING.md` and `chrome-store/STEPS.md` if the zips changed.
