@@ -55,7 +55,7 @@ const WASTE_KEY = "still-good:waste";
 const FRIDGTEMP_KEY = "still-good:fridge-temp";
 const POWER_TIMER_KEY = "still-good:power-timer";
 const LUNCH_TIMER_KEY = "still-good:lunch-timer";
-const APP_VERSION = "1.8.1";
+const APP_VERSION = "1.8.2";
 const APP_URL = "https://tugsochiroo04-cell.github.io/Still-good/";
 const REPORT_EMAIL = "tugsochiroo04@gmail.com";
 const BACKUP_PREFIX = "SG1-";
@@ -89,6 +89,8 @@ note: document.getElementById("search-note"),
 hero: document.getElementById("hero"),
 result: document.getElementById("result"),
 popular: document.getElementById("popular"),
+favPopular: document.getElementById("fav-popular"),
+firstHint: document.getElementById("first-hint"),
 browseDialog: document.getElementById("browse-dialog"),
 browseBody: document.getElementById("browse-body"),
 cameraBtn: document.getElementById("camera-btn"),
@@ -1898,7 +1900,25 @@ const list = loadFavs();
 const at = list.indexOf(id);
 if (at === -1) list.unshift(id); else list.splice(at, 1);
 writeJson(FAV_KEY, list);
+renderFavChips();
 return at === -1;
+}
+function renderFavChips() {
+if (!els.favPopular) return;
+const favs = loadFavs().map(function (id) { return findFood(id); }).filter(Boolean);
+if (!favs.length) { els.favPopular.hidden = true; els.favPopular.innerHTML = ""; return; }
+els.favPopular.hidden = false;
+els.favPopular.innerHTML = favs.map(function (food) {
+return '<button class="chip" type="button" data-query="' + escapeHtml(food.name) + '"><span class="chip__emoji" aria-hidden="true">' + food.emoji + '</span>' + escapeHtml(food.name) + '</button>';
+}).join("");
+}
+function renderFirstHint() {
+if (!els.firstHint) return;
+let seen = false;
+try { seen = window.localStorage.getItem("still-good:first-hint-seen") === "1"; } catch (error) { /* ignore */ }
+if (seen) { els.firstHint.hidden = true; return; }
+els.firstHint.hidden = false;
+try { window.localStorage.setItem("still-good:first-hint-seen", "1"); } catch (error) { /* ignore */ }
 }
 /* ---------- Recent scans (last 20 camera results) ---------- */
 function rawScans() {
@@ -3880,6 +3900,8 @@ else if (mq.addListener) mq.addListener(onScheme);
 } catch (error) { /* theme stays as it is */ }
 setDailyTip();
 updateFridgeCount();
+renderFavChips();
+renderFirstHint();
 setupVoice();
 let startQuery = "";
 let startBrowse = false;

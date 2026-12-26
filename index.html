@@ -107,13 +107,18 @@ aria-describedby="search-note"
 <p class="search-note" id="search-note" aria-live="polite"></p>
 <p class="camera-note" id="camera-note" aria-live="polite" hidden></p>
 <p class="daily-tip" id="daily-tip"><span class="daily-tip__tag">Today’s tip</span><span id="daily-tip-text"></span></p>
+<p class="search-note" id="first-hint" hidden>Tip: type a food, then tap the star to save it for next time. Tap the three-line menu at the top for all tools.</p>
 </div>
 <div class="popular" id="popular" aria-label="Popular questions">
 <button class="chip" type="button" data-query="Cooked rice"><span class="chip__emoji" aria-hidden="true">🍚</span>Cooked rice</button>
 <button class="chip" type="button" data-query="Chicken"><span class="chip__emoji" aria-hidden="true">🍗</span>Chicken</button>
 <button class="chip" type="button" data-query="Milk"><span class="chip__emoji" aria-hidden="true">🥛</span>Milk</button>
 <button class="chip" type="button" data-query="Pizza"><span class="chip__emoji" aria-hidden="true">🍕</span>Pizza</button>
+<button class="chip" type="button" data-query="Eggs"><span class="chip__emoji" aria-hidden="true">🥚</span>Eggs</button>
+<button class="chip" type="button" data-query="Bread"><span class="chip__emoji" aria-hidden="true">🍞</span>Bread</button>
+<button class="chip" type="button" data-query="Yogurt"><span class="chip__emoji" aria-hidden="true">🥣</span>Yogurt</button>
 </div>
+<div class="popular" id="fav-popular" aria-label="Favourite foods" hidden></div>
 <div class="hero__links">
 <button class="browse-link" type="button" data-action="browse">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h6.5a2 2 0 0 1 2 2V19a2 2 0 0 0-2-2H4zM20 5.5h-6.5a2 2 0 0 0-2 2V19a2 2 0 0 1 2-2H20z"/></svg>
