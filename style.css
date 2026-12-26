@@ -541,3 +541,17 @@ html[data-theme="dark"] .home-card__icon{background:var(--cream-deep)}
 html[data-theme="dark"] .myth__num{background:var(--ink);color:var(--cream)}
 .brand{white-space:nowrap}
 @media (max-width:600px){.site-header{gap:8px}.header-tools{gap:6px;flex-wrap:nowrap}.offline-pill{padding:8px 9px;font-size:.72rem}}
+
+/* 1.7.0: Food days, Sealed container, Packed lunch, Date labels */
+.days-search{display:flex;gap:8px;margin-top:12px}
+.days-search .settings__input{flex:1 1 auto;min-width:0;margin:0}
+.days-quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.days-quick .chip{min-height:38px;padding:6px 11px;font-size:.84rem}
+.days-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.days-pill{display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px;padding:4px 9px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font-size:.84rem;font-weight:750;line-height:1.25;overflow-wrap:anywhere;max-width:100%}
+.days-pill em{font-style:normal;color:var(--ink-soft);font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.days-pill--freeze{background:var(--green-soft)}
+.days-note{margin:12px 0 0;padding:11px 13px;border:1.5px dashed var(--line);border-radius:14px;background:var(--cream);color:var(--ink);font-size:.9rem;line-height:1.5}
+.days-item{align-items:flex-start}
+.days-item .row-main{gap:3px}
+html[data-theme="dark"] .days-pill,html[data-theme="dark"] .days-note{border-color:rgba(240,238,225,.24)}

@@ -51,6 +51,11 @@ No accounts, no ads, no tracking. No libraries, no frameworks, no paid services.
 - Backup and restore: one `SG1-...` text code holds My fridge, the freezer list, favourites, recent scans and the shopping list. Paste it back on a new phone or after clearing data.
 - Text size: Normal or Big, saved on the phone (`still-good:text-size`).
 - Out of the fridge timer: enter the temperature and hours; says safe or throw out with the 2-hour rule above 4°C (40°F) and the 1-hour rule above 32°C (90°F).
+- **Food days (new in 1.7.0):** pick or search any of the 314 foods and see its fridge days, freezer days and room time as short pills, like "3–4 days", "2–3 months", "2 hours max". A row of everyday foods shows first, and there is a note that these are typical times.
+- **Sealed container (new in 1.7.0):** how long 19 food groups last in the fridge in a sealed container, and in the freezer in a sealed bag or box. Each row gives plain day numbers and says clearly when sealing helps. Short answer: sealing rarely adds days; it keeps food fresher and keeps smells and drips in. Home-made dishes follow the USDA cooked-food rule.
+- **Packed lunch (new in 1.7.0):** the 2-hour rule for a lunchbox, what an ice pack gives you (about 4–5 hours), and which foods are safe to pack warm.
+- **Use by and best before (new in 1.7.0):** what use-by, best-before, sell-by and freeze-by dates mean, and what to write on your own boxes.
+- The four new tools sit under **All tools** in a new "Days in the fridge" group. The home screen is unchanged.
 - Reheat helper: 74°C (165°F) all the way through, stir halfway, reheat once only. A short line sits on every cooked food card.
 - Thaw guide: fridge, cold water, microwave, and never on the counter, with rough times.
 - Ate something bad help: calm general advice (fluids, rest, when to see a doctor, and sooner for babies, older people and pregnant people) with a "not medical advice" line. Based on FDA / FoodSafety.gov and WHO general advice, cited in a code comment.
@@ -67,7 +72,7 @@ No accounts, no ads, no tracking. No libraries, no frameworks, no paid services.
 - Theme: Auto, Light or Dark, saved on the phone (`still-good:theme`).
 - Install and offline: install hint banner and header button, an offline badge, and a note that saved foods and the key stay on the phone. Slash `/` focuses the search box at any time.
 - App shortcuts: the PWA manifest offers Camera, My fridge, Browse and Quiz on a long press of the app icon (`?open=camera`, `?open=fridge`, `?browse=1`, `?open=quiz`).
-- Offline: service worker `still-good-v12` caches the page, CSS, JS, data and icons. Typing, browse, every tool screen, My fridge, favourites, history, shopping list, backup and restore work offline. The camera, date scan, barcode scan and voice need the internet, and say so clearly.
+- Offline: service worker `still-good-v13` caches the page, CSS, JS, data and icons. Typing, browse, every tool screen, My fridge, favourites, history, shopping list, backup and restore work offline. The camera, date scan, barcode scan and voice need the internet, and say so clearly.
 
 ## Files
 
@@ -77,7 +82,7 @@ No accounts, no ads, no tracking. No libraries, no frameworks, no paid services.
 | `style.css` | All styles, light and dark (`html[data-theme="dark"]`), big text (`html[data-text="big"]`) |
 | `app.js` | Search, camera modes, Gemini and Open Food Facts calls, fridge, freezer, favourites, history, shop, backup, quiz, all screens, theme, text size, install |
 | `foods-all.js` | Food data (314 foods + 5 checks): 164 older entries as they were, plus 155 new foods from 1.6.0 |
-| `sw.js` | Service worker, cache `still-good-v12` |
+| `sw.js` | Service worker, cache `still-good-v13` |
 | `manifest.webmanifest` | Web app manifest with 4 shortcuts |
 | `manifest.json`, `background.js` | Chrome Web Store wrapper (no new permissions) |
 | `icon*.png`, `icon.svg` | Icons |
@@ -112,8 +117,8 @@ Nothing else is sent. Use "Clear my data" in Settings to erase saved data; "Remo
 ## Release steps
 
 1. Edit the site files at the repo root.
-2. Bump `CACHE_VERSION` in `sw.js` (now `still-good-v12`) so phones pick up new files.
-3. Bump `version` in `manifest.json` (now `1.6.0`) for the Chrome Web Store.
+2. Bump `CACHE_VERSION` in `sw.js` (now `still-good-v13`) so phones pick up new files.
+3. Bump `version` in `manifest.json` (now `1.7.0`) for the Chrome Web Store.
 4. Rebuild the zips from `still-good/`:
    - Chrome zip (15 files): `index.html`, `style.css`, `app.js`, `sw.js`, `foods-all.js`, `manifest.webmanifest`, `manifest.json`, `background.js`, `icon.svg`, `icon-16.png`, `icon-32.png`, `icon-48.png`, `icon-128.png`, `icon-192.png`, `icon-512.png`
    - Netlify zip (13 files): the same list without `manifest.json` and `background.js`

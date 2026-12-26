@@ -47,6 +47,10 @@ More tools, all free:
 - Favourites and recent scans: star any food card, and reopen your last 20 photo, date and barcode results.
 - To buy: a simple shopping list with add, tick and clear.
 - Backup and restore: one text code holds My fridge, the freezer list, favourites, recent scans and the shopping list. Paste it on a new phone to bring your data back.
+- Food days: pick or search any food and see its fridge days, freezer days and room time in a short, plain line.
+- Sealed container days: how long 19 food groups last in the fridge in a sealed container, with plain day numbers and a clear note on when sealing helps.
+- Packed lunch: the 2-hour rule for a lunchbox, ice packs and safe foods to pack warm.
+- Use by and best before: what the dates on food packs mean, and what to write on home-cooked food.
 - Out of the fridge timer: says safe or throw out with the 2-hour rule above 4°C (40°F) and the 1-hour rule above 32°C (90°F).
 - Reheat helper, thaw guide, fridge and freezer temperatures, and a small note that a cheap fridge thermometer is worth it.
 - Pets and food, and High risk foods (pregnancy and weak immunity).
@@ -129,7 +133,7 @@ Extra images in the workspace (not for upload, same screens):
 
 ## Upload package
 
-`chrome-store/still-good-chrome.zip` (113,491 bytes, about 111 KB, 15 files). Version 1.6.0 grows the food list to 314 foods (155 new foods, with a focus on Mongolian traditional foods and other traditional dishes from around the world) and keeps all 1.5.0 features: camera separate from Settings and 20 new tools: Settings screen, Scan a date, Barcode scan, Eat first, Freeze it, favourites and Recent scans, backup and restore, big text, out of the fridge timer, thaw guide, ate something bad help, pet check, high-risk foods, reheat helper, signs it is bad, app shortcuts, shopping list, food safety myths, report a wrong answer, fridge and freezer temperatures, share the app.
+`chrome-store/still-good-chrome.zip` (117,618 bytes, about 115 KB, 15 files). Version 1.7.0 adds four new tool screens (Food days, Sealed container days, Packed lunch, Use by and best before) and keeps the 314 foods from 1.6.0 and the 1.5.0 features: camera separate from Settings and the tools: Settings screen, Scan a date, Barcode scan, Eat first, Freeze it, favourites and Recent scans, backup and restore, big text, out of the fridge timer, thaw guide, ate something bad help, pet check, high-risk foods, reheat helper, signs it is bad, app shortcuts, shopping list, food safety myths, report a wrong answer, fridge and freezer temperatures, share the app.
 
 The zip holds the whole app, so it works fully offline:
 

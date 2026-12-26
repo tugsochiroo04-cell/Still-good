@@ -51,7 +51,7 @@ const SCANS_KEY = "still-good:recent-scans";
 const FREEZER_KEY = "still-good:freezer";
 const SHOP_KEY = "still-good:shopping";
 const TEXT_KEY = "still-good:text-size";
-const APP_VERSION = "1.6.0";
+const APP_VERSION = "1.7.0";
 const APP_URL = "https://tugsochiroo04-cell.github.io/Still-good/";
 const REPORT_EMAIL = "tugsochiroo04@gmail.com";
 const BACKUP_PREFIX = "SG1-";
@@ -1148,7 +1148,11 @@ pets: { kicker: "Pet check", title: "Foods to keep away from dogs and cats", ren
 risk: { kicker: "High risk foods", title: "Pregnancy and weak immunity", render: riskScreenHtml },
 reheat: { kicker: "Reheat helper", title: "How to reheat food safely", render: reheatScreenHtml },
 myths: { kicker: "Food safety myths", title: "15 common myths, one line each", render: mythsScreenHtml },
-temps: { kicker: "Fridge and freezer", title: "The right temperatures", render: tempsScreenHtml }
+temps: { kicker: "Fridge and freezer", title: "The right temperatures", render: tempsScreenHtml },
+days: { kicker: "Food days", title: "How many days will it keep?", render: foodDaysScreenHtml },
+sealed: { kicker: "Sealed container", title: "Sealed food in the fridge", render: sealedScreenHtml },
+lunchbox: { kicker: "Packed lunch", title: "Lunchbox food safety", render: lunchboxScreenHtml },
+labels: { kicker: "Date labels", title: "Use by and best before", render: labelsScreenHtml }
 };
 function renderScreen() {
 const screen = SCREENS[activeScreen];
@@ -2542,8 +2546,9 @@ els.screenBody.scrollTop = keep;
 function toolsScreenHtml() {
 const groups = [
 { title: "Saved on this phone", items: [["fridge", "My fridge"], ["favourites", "Favourites"], ["history", "Recent scans"], ["shop", "To buy list"]] },
+{ title: "Days in the fridge", items: [["days", "Food days"], ["sealed", "Sealed container days"], ["lunchbox", "Packed lunch"]] },
 { title: "Kitchen helpers", items: [["out-time", "How long was it out?"], ["temps", "Fridge and freezer temperatures"], ["thaw", "Thaw guide"], ["reheat", "Reheat helper"]] },
-{ title: "Safety", items: [["pets", "Pets and food"], ["risk", "High risk foods"], ["sick", "Ate something bad?"], ["myths", "Food safety myths"], ["power", "Power cut helper"], ["guide", "Where to keep it"], ["quiz", "Food safety quiz"]] },
+{ title: "Safety", items: [["labels", "Use by and best before"], ["pets", "Pets and food"], ["risk", "High risk foods"], ["sick", "Ate something bad?"], ["myths", "Food safety myths"], ["power", "Power cut helper"], ["guide", "Where to keep it"], ["quiz", "Food safety quiz"]] },
 { title: "App", items: [["settings", "Settings"]] }
 ];
 return '<p class="sheet-lead">Every tool in one place. Nothing here needs the internet, except the camera, date scan and barcode scan.</p>' +
@@ -2554,6 +2559,155 @@ return '<button class="tool-btn" type="button" data-action="open-screen" data-sc
 }).join("") + "</div></section>";
 }).join("");
 }
+/* ---------- Screen: Food days (1.7.0) ---------- */
+/* Short form of a storage line: "3–4 days for cooked rice, in a covered container." -> "3–4 days" */
+function shortTime(text) {
+var s = String(text || "").trim();
+if (!s) return "";
+s = s.split(/\.(\s|$)/)[0].replace(/\.$/, "").trim();
+if (/^not the best place/i.test(s)) return "Not needed";
+if (/^not needed/i.test(s)) return "Not needed";
+if (/^not recommended/i.test(s)) return "Not recommended";
+var colon = s.indexOf(": ");
+if (colon > -1) s = s.slice(colon + 2);
+s = s.split(" for ")[0].split(" from ")[0].split(" in ")[0].split(" after opening")[0].split(" (")[0].split(",")[0].split(";")[0].trim();
+if (/^in a cool/i.test(s)) return "Cool cupboard";
+var maxHours = /^no more than (\d+ hours?)/i.exec(s);
+if (maxHours) return maxHours[1] + " max";
+if (s.length > 42) s = s.slice(0, 40).replace(/\s+\S*$/, "") + "…";
+return s.charAt(0).toUpperCase() + s.slice(1);
+}
+var FOOD_DAYS_START = ["Milk", "Eggs", "Cooked chicken", "Cooked rice", "Cooked meat", "Raw chicken", "Cooked fish", "Cheese (hard)", "Yogurt", "Bread", "Leftovers", "Soup", "Cut fruit", "Salad", "Cooked vegetables", "Buuz (steamed dumplings)", "Aaruul (dried curd)", "Borts (dried meat)"];
+function daysRowHtml(food) {
+return '<li class="row-item days-item"><div class="row-main"><strong><span class="row-emoji" aria-hidden="true">' + food.emoji + "</span> " + escapeHtml(food.name) + "</strong>" +
+'<span class="days-pills">' +
+'<span class="days-pill"><em>Fridge</em> ' + escapeHtml(shortTime(food.fridge)) + "</span>" +
+'<span class="days-pill days-pill--freeze"><em>Freezer</em> ' + escapeHtml(food.freezer ? shortTime(food.freezer) : "Not listed") + "</span>" +
+'<span class="days-pill"><em>Room</em> ' + escapeHtml(shortTime(food.room)) + "</span>" +
+"</span>" +
+'<span class="row-sub"><button class="inline-link" type="button" data-query="' + escapeHtml(food.name) + '">Open the full card</button></span>' +
+"</div></li>";
+}
+function daysResultFoods(rawQuery) {
+var query = String(rawQuery || "").trim();
+if (!query) {
+return FOOD_DAYS_START.map(function (name) {
+return FOODS.find(function (food) { return food.name === name; });
+}).filter(Boolean);
+}
+var foods = searchFoods(query).results.map(function (row) { return row.entry; }).filter(function (food) { return food.kind !== "check"; });
+if (!foods.length) {
+var q = normalizeText(query);
+foods = FOODS.filter(function (food) {
+if (food.kind === "check" || !q) return false;
+return food.normAliases.some(function (term) { return term.indexOf(q) > -1; });
+});
+}
+return foods.slice(0, 20);
+}
+function renderDaysOut(rawQuery) {
+var out = document.getElementById("days-out");
+if (!out) return;
+var query = String(rawQuery || "").trim();
+var foods = daysResultFoods(query);
+if (!foods.length) {
+out.innerHTML = '<p class="sheet-note">No food found for “' + escapeHtml(query) + '”. Try a simpler name, like rice, milk or buuz.</p>';
+return;
+}
+var lead = query
+? foods.length + (foods.length === 1 ? " food" : " foods") + " for “" + escapeHtml(query) + "”."
+: "Everyday foods to start with. Type a name above to search all " + FOOD_COUNT + " foods.";
+out.innerHTML = '<p class="sheet-note">' + lead + '</p><ul class="row-list">' + foods.map(daysRowHtml).join("") + "</ul>";
+}
+function foodDaysScreenHtml() {
+return '<p class="sheet-lead">Pick a food or type its name. Each food shows its fridge days, freezer days and room time in a short, plain line.</p>' +
+'<form class="days-search" data-form="days" novalidate><label class="sr-only" for="days-input">Search a food</label><input class="settings__input" id="days-input" type="search" placeholder="Search a food, like rice or buuz" autocomplete="off"><button class="btn btn--sm" type="submit">Show</button></form>' +
+'<div class="days-quick">' + ["Milk", "Cooked rice", "Cooked chicken", "Leftovers", "Cut fruit", "Cheese (hard)", "Buuz (steamed dumplings)", "Aaruul (dried curd)", "Borts (dried meat)"].map(function (name) {
+return '<button class="chip" type="button" data-action="days-food" data-food-name="' + escapeHtml(name) + '">' + escapeHtml(name.replace(/ \(.*\)$/, "")) + "</button>";
+}).join("") + "</div>" +
+'<div id="days-out">' + (function () {
+var foods = daysResultFoods("");
+return '<p class="sheet-note">Everyday foods to start with. Type a name above to search all ' + FOOD_COUNT + ' foods.</p><ul class="row-list">' + foods.map(daysRowHtml).join("") + "</ul>";
+})() + "</div>" +
+'<p class="sheet-note sheet-foot">These are typical times for food kept at 4°C (40°F) or below. Your fridge and your food may differ. When in doubt, throw it out.</p>' +
+'<div class="sheet-actions"><button class="btn btn--ghost" type="button" data-action="open-screen" data-screen="sealed">Sealed container days</button><button class="btn btn--ghost" type="button" data-action="open-screen" data-screen="guide">Where to keep it</button></div>';
+}
+
+/* ---------- Screen: Sealed container (1.7.0) ---------- */
+var SEALED_ROWS = [
+{ t: "Cooked meals (home-made)", f: "3–4 days", z: "2–3 months", h: "No extra days. Still 3–4 days. Sealed stops the food drying out and keeps fridge smells out." },
+{ t: "Rice (cooked)", f: "3–4 days", z: "2 months", h: "No extra days. Sealed stops rice drying out. Cool it within 2 hours, then seal." },
+{ t: "Pasta (cooked)", f: "3–5 days", z: "1–2 months", h: "No extra days. Sealed keeps it soft. Toss with a little oil so it does not stick." },
+{ t: "Soups and stews", f: "3–4 days", z: "2–3 months", h: "No extra days. Sealed stops spills and smells. Cool it fast in a shallow box, then seal." },
+{ t: "Cooked meat", f: "3–4 days", z: "2–3 months", h: "No extra days. Sealed stops cooked meat drying out. Keep it on a shelf, not in the door." },
+{ t: "Cooked fish", f: "3–4 days", z: "2–3 months", h: "No extra days. Seal it so fish smells do not spread to other food. Eat it first." },
+{ t: "Leftovers", f: "3–4 days", z: "2–3 months", h: "No extra days. Use one small sealed box per dish, not one big pile. Cool within 2 hours." },
+{ t: "Cut fruit", f: "3–4 days", z: "Up to 3 months", h: "Sealed keeps it juicy for 3–4 days. With no lid it dries out in 1–2 days." },
+{ t: "Salad and leafy greens", f: "3–5 days", z: "Not for salad", h: "Sealed keeps leaves crisp for 3–5 days. Open leaves wilt in 1–2 days. Bagged salad: 2 days after opening." },
+{ t: "Raw vegetables (cut)", f: "3–4 days", z: "2 months, cooked", h: "Sealed cut vegetables keep 3–4 days. Whole vegetables keep 1–2 weeks with or without a box." },
+{ t: "Cooked vegetables", f: "3–4 days", z: "2–3 months", h: "No extra days. Sealed stops them drying out." },
+{ t: "Hard cheese", f: "21–28 days (3–4 weeks)", z: "Up to 6 months", h: "Yes. Wrapped tight or in a sealed box it keeps 3–4 weeks. Left open it dries out in a few days." },
+{ t: "Soft cheese", f: "7–14 days (1–2 weeks)", z: "Not recommended for most", h: "Yes. Sealed keeps soft cheese for 1–2 weeks. Left open it dries and grows mold sooner." },
+{ t: "Milk", f: "5–7 days after opening", z: "Up to 3 months", h: "Yes. Cap on and sealed: 5–7 days. Left open it picks up fridge smells in a day." },
+{ t: "Yogurt", f: "10–14 days after opening", z: "1–2 months", h: "Yes. Lid on: 1–2 weeks after opening. Use a clean spoon each time." },
+{ t: "Sauces and jars", f: "30–120 days", z: "2–6 months", h: "Yes. Pasta sauce 4–5 days; shop salsa about 30 days; ketchup and mustard about 120 days (4 months). Sealed stops mold." },
+{ t: "Bread and sweet breads", f: "2–3 days on the counter. Up to 7 days in the fridge if sealed", z: "Up to 3 months", h: "Sealed on the counter keeps bread fresh for 2–3 days. In the fridge it dries faster; sealed helps most for sweet breads like brioche." },
+{ t: "Raw meat and raw fish", f: "1–2 days", z: "2–12 months", h: "Yes. Sealed on the bottom shelf stops juices dripping on other food. Marinate raw meat in the fridge, covered." },
+{ t: "Eggs", f: "21–35 days (3–5 weeks)", z: "Not in the shell", h: "Keep eggs in their carton. A sealed box helps only for peeled or cooked eggs: 3–4 days." }
+];
+function sealedScreenHtml() {
+return '<p class="sheet-lead">How long food lasts in the fridge in a sealed container, and in the freezer in a sealed bag or box.</p>' +
+'<div class="days-note"><strong>Short answer:</strong> a sealed container rarely adds days. It keeps food fresher, keeps smells in or out, and stops drips. Most cooked food still keeps 3–4 days in the fridge.</div>' +
+'<ul class="row-list">' + SEALED_ROWS.map(function (row) {
+return '<li class="row-item days-item"><div class="row-main"><strong>' + escapeHtml(row.t) + "</strong>" +
+'<span class="days-pills"><span class="days-pill"><em>Fridge, sealed</em> ' + escapeHtml(row.f) + '</span><span class="days-pill days-pill--freeze"><em>Freezer</em> ' + escapeHtml(row.z) + "</span></span>" +
+'<span class="row-sub">' + escapeHtml(row.h) + "</span></div></li>";
+}).join("") + "</ul>" +
+'<p class="sheet-note sheet-foot">Typical times from USDA FoodSafety.gov and FoodKeeper (fridge at 4°C / 40°F or below). Home-made dishes with no official data follow the USDA cooked-food rule: 3–4 days in the fridge, 2–3 months in the freezer, 2 hours out. When in doubt, throw it out.</p>' +
+'<div class="sheet-actions"><button class="btn btn--ghost" type="button" data-action="open-screen" data-screen="days">Food days</button><button class="btn btn--ghost" type="button" data-action="open-screen" data-screen="temps">Fridge and freezer temps</button></div>';
+}
+
+/* ---------- Screen: Packed lunch (1.7.0) ---------- */
+var LUNCH_ROWS = [
+{ t: "The 2-hour rule", b: "2 hours", h: "Perishable food left at room temperature for more than 2 hours should be thrown out. Above 32°C (90°F), the limit is 1 hour." },
+{ t: "With an ice pack or cold box", b: "About 4–5 hours", h: "Keep the lunchbox closed with an ice pack against the food. Eat it by lunchtime, then throw out what is left." },
+{ t: "Cooked rice and leftovers", b: "2 hours without a cold pack", h: "Cool them first, pack cold, and reheat until steaming hot. If there is no way to keep them cold, do not pack them." },
+{ t: "Sandwiches with meat, egg or cheese", b: "2 hours without a cold pack", h: "Make them the same morning and keep them cold. A frozen juice box in the bag helps." },
+{ t: "Salad and cut fruit", b: "2 hours", h: "Keep them cold and dry. Throw them out if they are warm and slimy." },
+{ t: "Yogurt, milk and soft cheese", b: "2 hours", h: "Pack them cold. With an ice pack they keep until lunch." },
+{ t: "Foods that are safe warm", b: "No cold pack needed", h: "Whole fruit, plain bread, nuts, crackers, dried snacks and small cakes." },
+{ t: "After lunch", b: "Throw out the rest", h: "Do not bring home half-eaten perishable food and eat it later." }
+];
+function lunchboxScreenHtml() {
+return '<p class="sheet-lead">Food in a lunchbox stays safe longer with a cold pack. Here is the plain rule for a packed lunch.</p>' +
+'<ul class="row-list">' + LUNCH_ROWS.map(function (row) {
+return '<li class="row-item days-item"><div class="row-main"><strong>' + escapeHtml(row.t) + '</strong><span class="days-pills"><span class="days-pill"><em>Stays safe</em> ' + escapeHtml(row.b) + '</span></span><span class="row-sub">' + escapeHtml(row.h) + "</span></div></li>";
+}).join("") + "</ul>" +
+'<p class="sheet-note sheet-foot">General advice from USDA FoodSafety.gov. When in doubt, throw it out.</p>' +
+'<div class="sheet-actions"><button class="btn btn--ghost" type="button" data-action="open-screen" data-screen="out-time">How long was it out?</button><button class="btn btn--ghost" type="button" data-action="open-screen" data-screen="temps">Fridge and freezer temps</button></div>';
+}
+
+/* ---------- Screen: Use by and best before (1.7.0) ---------- */
+var LABEL_ROWS = [
+{ t: "Use by", b: "A safety date", h: "The last day the food is safe to eat. Do not eat it after this date, even if it looks and smells fine. Cooked meat, fish, milk and ready meals often have a use-by date." },
+{ t: "Best before", b: "A quality date", h: "After this date the food may lose taste or texture, but it is still safe if it was stored right. Bread, biscuits, pasta, canned food and frozen food often have a best-before date." },
+{ t: "Sell by or display until", b: "A shop date", h: "This date is for the shop, not for you. You can still keep the food for its usual fridge time after you bring it home." },
+{ t: "Freeze by", b: "Freeze before this date", h: "Freeze the food on or before this date. Write the date you froze it on the bag." },
+{ t: "Home-cooked food", b: "Write the date on the box", h: "Write the day you cooked it. Eat it within 3–4 days in the fridge, or freeze it within 2 days." },
+{ t: "Cool first, then fridge", b: "Within 2 hours", h: "Put leftovers in the fridge within 2 hours of cooking. Split a big pot into small boxes so it cools fast." },
+{ t: "Thawed food", b: "3–4 days in the fridge", h: "Food thawed in the fridge can stay cold for 3–4 days before you cook it. Do not refreeze raw meat once it has thawed." },
+{ t: "Past its use-by date", b: "Throw it out", h: "Do not eat it and do not give it to pets. A use-by date is about safety, not money." }
+];
+function labelsScreenHtml() {
+return '<p class="sheet-lead">What the dates on food packs mean, and what to write on your own boxes.</p>' +
+'<ul class="row-list">' + LABEL_ROWS.map(function (row) {
+return '<li class="row-item days-item"><div class="row-main"><strong>' + escapeHtml(row.t) + '</strong><span class="days-pills"><span class="days-pill"><em>' + escapeHtml(row.b) + "</em></span></span>" +
+'<span class="row-sub">' + escapeHtml(row.h) + "</span></div></li>";
+}).join("") + "</ul>" +
+'<p class="sheet-note sheet-foot">If you are not sure a food is safe, throw it out. Smell and look are not a test.</p>' +
+'<div class="sheet-actions"><button class="btn btn--ghost" type="button" data-action="open-screen" data-screen="days">Food days</button><button class="btn btn--ghost" type="button" data-action="open-screen" data-screen="sealed">Sealed container days</button></div>';
+}
+
 /* ---------- Screen: Favourites ---------- */
 function favouritesScreenHtml() {
 const favs = loadFavs().map(function (id) { return findFood(id); }).filter(Boolean);
@@ -2860,6 +3014,11 @@ writeJson(SHOP_KEY, []);
 renderHomeCards();
 renderScreen();
 showToast("Shopping list cleared.");
+} else if (action === "days-food") {
+const name = button.dataset.foodName || "";
+const input = document.getElementById("days-input");
+if (input) input.value = name;
+renderDaysOut(name);
 } else if (action === "out-check") {
 const tempEl = document.getElementById("out-temp");
 const hoursEl = document.getElementById("out-hours");
@@ -2887,6 +3046,19 @@ if (again) again.focus();
 } else if (input) {
 input.focus();
 }
+});
+/* Food days: the form and the live search inside the screen. */
+document.addEventListener("submit", function (event) {
+const form = event.target.closest ? event.target.closest("form[data-form=\"days\"]") : null;
+if (!form) return;
+event.preventDefault();
+const input = document.getElementById("days-input");
+renderDaysOut(input ? input.value : "");
+});
+document.addEventListener("input", function (event) {
+const field = event.target;
+if (!field || field.id !== "days-input") return;
+if (activeScreen === "days") renderDaysOut(field.value);
 });
 /* Wait for a short pause in typing so slow phones do one render, not one per key. */
 let renderTimer = 0;
