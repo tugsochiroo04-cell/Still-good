@@ -57,7 +57,7 @@ No accounts, no ads, no tracking. No libraries, no frameworks, no paid services.
 - **Use by and best before (new in 1.7.0):** what use-by, best-before, sell-by and freeze-by dates mean, and what to write on your own boxes.
 - The four new tools sit under **All tools** in a new "Days in the fridge" group. The home screen is unchanged.
 
-## New tools in 1.8.0
+## New tools in 1.8.1
 
 - **What should I eat?** lists saved fridge items sorted by what to eat first and suggests one.
 - **Leftover makeover**: type what you have, get simple safe ideas, plus a reheat line.
@@ -100,7 +100,7 @@ No accounts, no ads, no tracking. No libraries, no frameworks, no paid services.
 - Theme: Auto, Light or Dark, saved on the phone (`still-good:theme`).
 - Install and offline: install hint banner and header button, an offline badge, and a note that saved foods and the key stay on the phone. Slash `/` focuses the search box at any time.
 - App shortcuts: the PWA manifest offers Camera, My fridge, Browse and Quiz on a long press of the app icon (`?open=camera`, `?open=fridge`, `?browse=1`, `?open=quiz`).
-- Offline: service worker `still-good-v14` caches the page, CSS, JS, data and icons. Typing, browse, every tool screen, My fridge, favourites, history, shopping list, backup and restore work offline. The camera, date scan, barcode scan and voice need the internet, and say so clearly.
+- Offline: service worker `still-good-v15` caches the page, CSS, JS, data and icons. Typing, browse, every tool screen, My fridge, favourites, history, shopping list, backup and restore work offline. The camera, date scan, barcode scan and voice need the internet, and say so clearly.
 
 ## Files
 
@@ -147,8 +147,8 @@ Nothing else is sent. Use "Clear my data" in Settings to erase saved data; "Remo
 ## Release steps
 
 1. Edit the site files at the repo root.
-2. Bump `CACHE_VERSION` in `sw.js` (now `still-good-v14`) so phones pick up new files.
-3. Bump `version` in `manifest.json` (now `1.8.0`) for the Chrome Web Store.
+2. Bump `CACHE_VERSION` in `sw.js` (now `still-good-v15`) so phones pick up new files.
+3. Bump `version` in `manifest.json` (now `1.8.1`) for the Chrome Web Store.
 4. Rebuild the zips from `still-good/`:
    - Chrome zip (15 files): `index.html`, `style.css`, `app.js`, `sw.js`, `foods-all.js`, `manifest.webmanifest`, `manifest.json`, `background.js`, `icon.svg`, `icon-16.png`, `icon-32.png`, `icon-48.png`, `icon-128.png`, `icon-192.png`, `icon-512.png`
    - Netlify zip (13 files): the same list without `manifest.json` and `background.js`
