@@ -51,7 +51,7 @@ const SCANS_KEY = "still-good:recent-scans";
 const FREEZER_KEY = "still-good:freezer";
 const SHOP_KEY = "still-good:shopping";
 const TEXT_KEY = "still-good:text-size";
-const APP_VERSION = "1.5.0";
+const APP_VERSION = "1.6.0";
 const APP_URL = "https://tugsochiroo04-cell.github.io/Still-good/";
 const REPORT_EMAIL = "tugsochiroo04@gmail.com";
 const BACKUP_PREFIX = "SG1-";
@@ -877,11 +877,11 @@ if (food.kind === "check" || food.group === "Quick safety checks") return "Safet
 const name = food.normName || normalizeText(food.name);
 const group = food.group;
 if (/\begg/.test(name)) return "Eggs";
-if (group === "Meat, fish & protein") return /fish|salmon|tuna|shrimp|prawn|crab|sushi|lobster|mussel|oyster|sardine/.test(name) ? "Fish & seafood" : "Meat & protein";
+if (group === "Meat, fish & protein") return /fish|salmon|tuna|shrimp|prawn|crab|sushi|lobster|mussel|oyster|sardine|mackerel|trout|herring|cod|kipper/.test(name) ? "Fish & seafood" : "Meat & protein";
 if (group === "Dairy & eggs") return "Dairy";
 if (group === "Rice, pasta & leftovers") return "Cooked leftovers";
-if (group === "Fruit & vegetables") return /fruit|avocado|banana|apple|orange|berr|grape|melon|pineapple|juice|smoothie|mango|peach|pear/.test(name) ? "Fruit" : "Vegetables";
-if (group === "Bread, snacks & sweets") return /bread|bagel|tortilla|pancake|waffle|muffin|cracker|popcorn|cereal|doughnut|biscuit/.test(name) ? "Bread & grains" : "Pantry & snacks";
+if (group === "Fruit & vegetables") return /fruit|avocado|banana|apple|orange|berr|grape|melon|pineapple|juice|smoothie|mango|peach|pear|kiwi|plum|cherr|pomegranate|apricot|fig|papaya/.test(name) ? "Fruit" : "Vegetables";
+if (group === "Bread, snacks & sweets") return /bread|bagel|tortilla|pancake|waffle|muffin|cracker|popcorn|cereal|doughnut|biscuit|boortsog|ul boov|gambir|naan|pita|baguette|brioche|cornbread|injera|focaccia|arepa|crumpet|dosa|idli/.test(name) ? "Bread & grains" : "Pantry & snacks";
 if (group === "Condiments & drinks") return "Sauces & drinks";
 return "Pantry & snacks";
 }
@@ -1965,7 +1965,7 @@ if (/grape|raisin|currant/.test(name)) return "Grapes and raisins can cause kidn
 if (/onion|garlic|chive|leek|shallot/.test(name)) return "Onions and garlic damage red blood cells in dogs and cats, cooked or raw.";
 if (/xylitol|sugar free|sugarfree/.test(name)) return "Xylitol, a sweetener in some sugar-free foods, is very dangerous for dogs.";
 if (/bone/.test(name)) return "Cooked bones can split and block or pierce a pet’s gut.";
-if (/wine|beer|alcohol|liquor|rum|vodka/.test(name)) return "Alcohol is harmful to dogs and cats, even in small amounts.";
+if (/wine|beer|alcohol|liquor|rum|vodka|airag|kumis|kombucha/.test(name)) return "Alcohol is harmful to dogs and cats, even in small amounts.";
 if (/coffee|tea|espresso|latte|cappuccino|energy drink|cola/.test(name)) return "Caffeine can cause a fast heartbeat and fits in dogs and cats.";
 if (/yeast|bread dough|pizza dough|cookie dough|pastry dough|raw dough/.test(name)) return "Raw yeast dough rises in the stomach and makes alcohol. Keep it away from pets.";
 return "";
@@ -1974,9 +1974,9 @@ function riskNote(food) {
 if (food.kind === "check") return "";
 const name = food.normName || normalizeText(food.name);
 if (/^deli meat$|deli salad|lunch meat|cold cuts|sliced meat/.test(name)) return "Deli meat can carry listeria. Heat it until steaming hot if you are pregnant or have a weak immune system.";
-if (/soft cheese|cream cheese|cottage cheese|moldy soft cheese|cheesecake/.test(name)) return "Soft cheese can carry listeria unless the label says it is made from pasteurised milk.";
-if (/^raw fish$|sushi|smoked salmon|smoked fish|raw shellfish|oyster/.test(name)) return "Raw, smoked or cured fish can carry parasites or listeria. Cook it until steaming hot.";
-if (/^eggs$|soft boiled|raw egg|mayonnaise|egg salad|deli salad|hollandaise|mousse/.test(name)) return "Eggs and foods made with raw egg: cook eggs until the white and yolk are firm.";
+if (/soft cheese|cream cheese|cottage cheese|moldy soft cheese|cheesecake|brie|camembert|blue cheese|feta|ricotta|quark|labneh|byaslag/.test(name)) return "Soft cheese can carry listeria unless the label says it is made from pasteurised milk.";
+if (/^raw fish$|sushi|smoked salmon|smoked fish|smoked mackerel|smoked trout|raw shellfish|oyster/.test(name)) return "Raw, smoked or cured fish can carry parasites or listeria. Cook it until steaming hot.";
+if (/^eggs$|soft boiled|raw egg|mayonnaise|egg salad|deli salad|hollandaise|mousse|tiramisu/.test(name)) return "Eggs and foods made with raw egg: cook eggs until the white and yolk are firm.";
 if (/^milk$|^raw milk$|unpasteuri/.test(name)) return "Use pasteurised milk. Unpasteurised (raw) milk can carry listeria, salmonella and E. coli.";
 return "";
 }
@@ -1988,18 +1988,19 @@ if (food.kind === "check") return "";
 const name = food.normName || normalizeText(food.name);
 if (/^raw chicken|^raw meat|^ground meat|^sausages|^raw fish|^shrimp|^crab/.test(name)) return "A slimy or sticky feel, a sour or ammonia smell, or a grey, green or dull colour.";
 if (/fish|shrimp|salmon|tuna|sushi/.test(name)) return "A sharp fishy or ammonia smell, a slimy feel, or dull, sunken eyes.";
-if (/milk|buttermilk|formula|egg nog/.test(name)) return "A sour smell, lumps or a thick texture. Fresh milk pours smoothly.";
-if (/yogurt|sour cream|cream$|custard|pudding/.test(name)) return "A sour or beery smell, mold, pink or green colour, or thin watery liquid on top.";
-if (/cheese|paneer/.test(name)) return "Mold, a sour or ammonia smell, a slimy rind, or a swollen pack.";
+if (/milk|buttermilk|formula|egg nog|kefir|airag|tarag|kumis|lassi/.test(name)) return "A sour smell, lumps or a thick texture. Fresh milk pours smoothly.";
+if (/yogurt|sour cream|cream$|custard|pudding|skyr|labneh|kurut/.test(name)) return "A sour or beery smell, mold, pink or green colour, or thin watery liquid on top.";
+if (/cheese|paneer|curd|aaruul|eezgii|aarts|kurut|halloumi|feta|mozzarella|brie|ricotta|byaslag/.test(name)) return "Mold, a sour or ammonia smell, a slimy rind, or a swollen pack.";
 if (/egg/.test(name)) return "Cracked or leaking shells, a sulfur smell, or a slimy feel.";
-if (/rice|pasta|pizza|soup|leftover|noodles|curry|stew|chicken|turkey|meat|bacon|ham|hot dog|burrito|lasagna|casserole|quiche|taco|meatball|chili/.test(name)) return "A sour smell, a slimy feel, grey or green colour, or any mold. Reheating does not make it safe.";
-if (/bread|bagel|tortilla|muffin|pancake|waffle|doughnut|cake|pie/.test(name)) return "Blue, green, black or pink mold, a sour smell, or a sticky wet spot.";
-if (/berry|berries|apple|orange|banana|grape|melon|fruit|pineapple|avocado|smoothie|juice/.test(name)) return "Soft brown spots, mold, a slimy skin, or a fermented smell. Throw out cut fruit left out over 2 hours.";
-if (/salad|spinach|lettuce|greens|vegetable|tomato|mushroom|coleraw|coleslaw|hummus|guacamole|salsa|dips/.test(name)) return "Wilted slimy leaves, brown or black spots, mold, or a sour smell.";
+if (/jerky|biltong|borts|salami|prosciutto|pastirma/.test(name)) return "Mold, a damp or sticky surface, a rancid or sour smell, or a slimy feel.";
+if (/rice|pasta|pizza|soup|leftover|noodles|curry|stew|chicken|turkey|duck|meat|bacon|ham|hot dog|burrito|lasagna|casserole|quiche|taco|meatball|chili|dumpling|buuz|khuushuur|tsuivan|khorkhog|khuurga|bodog|bansh|momo|pierogi|pelmeni|khinkali|jiaozi|manti|samosa|empanada|tamale|paella|risotto|biryani|pilaf|plov|jollof|goreng|jambalaya|congee|pho|borscht|tom yum|minestrone|chowder|goulash|tagine|gumbo|rendang|adobo|tteokbokki|bibimbap|kimbap|shakshuka|bolognese|carbonara|pad thai|stuffed|dolma|falafel|tempura|schnitzel|shashlik|skewer|shul|mak|pot pie|chana|masala|fish and chips|fish chips/.test(name)) return "A sour smell, a slimy feel, grey or green colour, or any mold. Reheating does not make it safe.";
+if (/bread|bagel|tortilla|muffin|pancake|waffle|doughnut|cake|pie|boortsog|ul boov|gambir|naan|pita|baguette|brioche|cornbread|injera|focaccia|arepa|crumpet|dosa|idli|brownie|croissant|cinnamon/.test(name)) return "Blue, green, black or pink mold, a sour smell, or a sticky wet spot.";
+if (/berry|berries|apple|orange|banana|grape|melon|fruit|pineapple|avocado|smoothie|juice|mango|pear|kiwi|plum|cherr|pomegranate|apricot|fig|papaya/.test(name)) return "Soft brown spots, mold, a slimy skin, or a fermented smell. Throw out cut fruit left out over 2 hours.";
+if (/salad|spinach|lettuce|greens|vegetable|tomato|mushroom|coleraw|coleslaw|hummus|guacamole|salsa|dips|cabbage|carrot|broccoli|cauliflower|corn|peas|beans|onion|garlic|pumpkin|beetroot|beets|sweet potato/.test(name)) return "Wilted slimy leaves, brown or black spots, mold, or a sour smell.";
 if (/nuts|peanut|seed|oil$|olive oil/.test(name)) return "A bitter or paint-like smell (rancid oil), mold, or a musty taste.";
-if (/jam|ketchup|mustard|sauce|pickle|olive|pesto|paste|salsa|dressing|honey|syrup/.test(name)) return "Mold on top or inside, bubbles, a sour or fermented smell, or a leaking or swollen lid.";
+if (/jam|ketchup|mustard|sauce|pickle|olive|pesto|paste|salsa|dressing|honey|syrup|kimchi|sauerkraut|gochujang|tahini|kombucha|gherkin/.test(name)) return "Mold on top or inside, bubbles, a sour or fermented smell, or a leaking or swollen lid.";
 if (/soda|tea|coffee|water|juice/.test(name)) return "Mold, bubbles where there should be none, or a strange sour smell.";
-if (/chips|cracker|cereal|popcorn|cookie|candy|chocolate|popsicle|honey|syrup/.test(name)) return "Mold, a stale or soft texture, a rancid smell, or insects in the pack.";
+if (/chips|cracker|cereal|popcorn|cookie|candy|chocolate|popsicle|honey|syrup|baklava|halva|delight|mochi|dango|gulab|flan|tiramisu|panna cotta/.test(name)) return "Mold, a stale or soft texture, a rancid smell, or insects in the pack.";
 return "Mold, a sour or rotten smell, a slimy or sticky feel, or a change in colour. Smell is not a test.";
 }
 /* ---------- Home cards: Eat first and To buy ---------- */

@@ -13,7 +13,7 @@ Type a food, or scan a photo, date or barcode, and get a plain answer. Works off
 
 ## Full description
 
-Still Good answers one question fast: can I still eat this?
+Still Good answers one question fast: can I still eat this? It checks 314 foods, from everyday foods to Mongolian traditional foods like buuz, khuushuur, tsuivan, borts, aaruul, byaslag, airag and suutei tsai, plus familiar traditional dishes from around the world.
 
 Type a food name, like cooked rice, chicken, milk, or pizza. You get a straight answer in plain English:
 
@@ -116,7 +116,7 @@ In the data usage section, answer:
 | --- | --- | --- | --- |
 | Store icon (required) | `icon-128.png` | 128 x 128 PNG | Same icon is in the zip |
 | Large icon | `icon-512.png` | 512 x 512 PNG | Optional, for promo use |
-| Screenshot 1: home search, Settings gear and the Eat first card | `screenshots/screenshot-1.jpg` | 640 x 400 JPEG | Upload in this order |
+| Screenshot 1: home search, Settings gear and the To buy card | `screenshots/screenshot-1.jpg` | 640 x 400 JPEG | Upload in this order |
 | Screenshot 2: cooked chicken card with star, reheat line, bad signs and report | `screenshots/screenshot-2.jpg` | 640 x 400 JPEG | Upload in this order |
 | Screenshot 3: the separate Settings screen with key, model, theme and text size | `screenshots/screenshot-3.jpg` | 640 x 400 JPEG | Upload in this order |
 
@@ -129,12 +129,12 @@ Extra images in the workspace (not for upload, same screens):
 
 ## Upload package
 
-`chrome-store/still-good-chrome.zip` (96,363 bytes, about 94 KB, 15 files). Version 1.5.0 separates the camera from Settings and adds 20 new features: Settings screen, Scan a date, Barcode scan, Eat first, Freeze it, favourites and Recent scans, backup and restore, big text, out of the fridge timer, thaw guide, ate something bad help, pet check, high-risk foods, reheat helper, signs it is bad, app shortcuts, shopping list, food safety myths, report a wrong answer, fridge and freezer temperatures, share the app.
+`chrome-store/still-good-chrome.zip` (113,491 bytes, about 111 KB, 15 files). Version 1.6.0 grows the food list to 314 foods (155 new foods, with a focus on Mongolian traditional foods and other traditional dishes from around the world) and keeps all 1.5.0 features: camera separate from Settings and 20 new tools: Settings screen, Scan a date, Barcode scan, Eat first, Freeze it, favourites and Recent scans, backup and restore, big text, out of the fridge timer, thaw guide, ate something bad help, pet check, high-risk foods, reheat helper, signs it is bad, app shortcuts, shopping list, food safety myths, report a wrong answer, fridge and freezer temperatures, share the app.
 
 The zip holds the whole app, so it works fully offline:
 
 - `index.html`, `style.css`
-- `foods-all.js` (all 159 foods and 5 safety checks in one file)
+- `foods-all.js` (all 314 foods and 5 safety checks in one file)
 - `app.js`, `sw.js`
 - `manifest.webmanifest`, `manifest.json`, `background.js`
 - `icon.svg` and `icon-16.png` to `icon-512.png`

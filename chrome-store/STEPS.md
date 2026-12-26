@@ -4,7 +4,7 @@ Do these steps in order. Steps 1 and 2 can only be done by you, because they nee
 
 Files you need are in this folder:
 
-- `still-good-chrome.zip` (the upload package, 96363 bytes, about 94 KB, version 1.5.0)
+- `still-good-chrome.zip` (the upload package, 113491 bytes, about 111 KB, version 1.6.0)
 - `icon-128.png` and `icon-512.png`
 - `screenshots/screenshot-1.jpg`, `screenshot-2.jpg`, `screenshot-3.jpg`
 - `LISTING.md` (all listing text to copy)
@@ -82,8 +82,8 @@ Needs from you: a desktop Chrome browser and a few clicks.
 ## 8. When you want to update later
 
 1. Change the site files (`index.html`, `style.css`, `app.js`, `sw.js`).
-2. Raise `CACHE_VERSION` in `sw.js` (now `still-good-v11`) so phones pick up the new files.
-3. Raise `version` in `manifest.json` (now `1.5.0`), for example from `1.5.0` to `1.6.0`.
+2. Raise `CACHE_VERSION` in `sw.js` (now `still-good-v12`) so phones pick up the new files.
+3. Raise `version` in `manifest.json` (now `1.6.0`), for example from `1.6.0` to `1.7.0`.
 4. Rebuild the zip from the site files with the same 15 file names listed in `LISTING.md`.
 5. Upload the new zip on the item page in the dashboard and submit again.
 

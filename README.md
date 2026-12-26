@@ -8,9 +8,18 @@ No accounts, no ads, no tracking. No libraries, no frameworks, no paid services.
 
 ## Food data
 
-- 159 foods plus 5 quick safety checks, in `foods-all.js`. The data is unchanged in 1.5.0.
+- 314 foods plus 5 quick safety checks, in `foods-all.js`. Version 1.6.0 adds 155 new foods and keeps all 164 old entries as they were.
+- `foods-all.js` is about 181 KB raw (about 36 KB gzipped). It is one plain JS file with no library, so the first load stays light.
 - Each food has a fridge time, a freezer time where it helps, a room time and a tip.
 - Times follow USDA FoodKeeper and FDA / FoodSafety.gov storage charts (fridge at 40°F / 4°C or below, freezer at 0°F / -18°C or below).
+
+## Traditional foods and Mongolian foods (new in 1.6.0)
+
+- The list now has **314 foods** in 11 browse categories. No new category was added.
+- **Mongolian traditional foods:** buuz (steamed dumplings), khuushuur (fried meat pastries), tsuivan (fried noodles with meat), khuurga (meat and rice fry-up), khorkhog (meat and stone stew), sharsan mak (boiled mutton), bodog (meat and offal stew), guriltai shul (noodle soup), makh shul (meat soup), borts soup, bansh (dumplings in broth), suutei budaa (milk rice), boortsog (fried dough biscuits), ul boov (Mongolian biscuits), gambir (fried flatbread), borts (dried meat), aaruul (dried curd), eezgii (dried cheese curds), aarts (dried curd), byaslag (Mongolian soft cheese), urum (clotted cream), khailmag (milk toffee cream), tarag (fermented milk), airag (fermented mare’s milk), suutei tsai (milk tea) and tsagaan idee (dairy platter).
+- **Nearby and world traditional foods:** momo, pierogi, pelmeni, khinkali, jiaozi, manti, samosa, empanada, tamales, biryani, pilaf, jollof rice, nasi goreng, jambalaya, congee, pho, miso soup, borscht, tom yum, minestrone, goulash, tagine, gumbo, butter chicken, tandoori chicken, beef rendang, chicken adobo, tteokbokki, bibimbap, kimbap, chana masala, shakshuka, pad thai, carbonara, spaghetti bolognese, fish and chips, shashlik, falafel, dolma, cabbage rolls, naan, pita, flatbread, baguette, focaccia, injera, dosa, idli, boortsog, baklava, halva, Turkish delight, mochi, dango, flan, churros, kefir, labneh, skyr, feta, halloumi, paneer, brie, blue cheese, kimchi, sauerkraut, kombucha and more.
+- Every new food has a fridge line, a freezer line, a room-temperature line, a summary and a tip. Each one is searchable by plain names and common Latin-letter spellings (for example `khuushuur` and `huushuur`, `suutei tsai` and `mongolian milk tea`).
+- **Note on home-made dishes:** many traditional dishes are home-made and have no official storage chart. For those, the fridge, freezer and room times follow the standard cooked-food rule used by USDA / FoodSafety.gov: 3–4 days in the fridge, 2–3 months in the freezer, and no more than 2 hours at room temperature. The same note is in the food data file.
 
 ## Camera and Settings are separate (new in 1.5.0)
 
@@ -30,7 +39,7 @@ No accounts, no ads, no tracking. No libraries, no frameworks, no paid services.
 
 ## What the site does
 
-- Search with typo hints, close-food chips, recent foods, Pick one, share links, and Browse all 159 foods.
+- Search with typo hints, close-food chips, recent foods, Pick one, share links, and Browse all 314 foods.
 - Browse all: 11 category filter chips, an A to Z jump bar, and the 5 safety checks.
 - Card extras on every food card: a favourite star, "Can I refreeze it?", "How to tell if it is bad", a pet warning where it applies ("Keep away from dogs and cats"), a high-risk note for pregnancy or weak immunity, a reheat line on cooked foods, Save to My fridge, I cooked this today, Send as message, and Report a wrong answer.
 - My fridge: save a food with the day you opened or cooked it. Each item shows its own fridge time, a countdown (Eat in N days / Eat today / Throw out now), a Freeze it button, remove, and Clear all. Saved on the phone only.
@@ -58,7 +67,7 @@ No accounts, no ads, no tracking. No libraries, no frameworks, no paid services.
 - Theme: Auto, Light or Dark, saved on the phone (`still-good:theme`).
 - Install and offline: install hint banner and header button, an offline badge, and a note that saved foods and the key stay on the phone. Slash `/` focuses the search box at any time.
 - App shortcuts: the PWA manifest offers Camera, My fridge, Browse and Quiz on a long press of the app icon (`?open=camera`, `?open=fridge`, `?browse=1`, `?open=quiz`).
-- Offline: service worker `still-good-v11` caches the page, CSS, JS, data and icons. Typing, browse, every tool screen, My fridge, favourites, history, shopping list, backup and restore work offline. The camera, date scan, barcode scan and voice need the internet, and say so clearly.
+- Offline: service worker `still-good-v12` caches the page, CSS, JS, data and icons. Typing, browse, every tool screen, My fridge, favourites, history, shopping list, backup and restore work offline. The camera, date scan, barcode scan and voice need the internet, and say so clearly.
 
 ## Files
 
@@ -67,8 +76,8 @@ No accounts, no ads, no tracking. No libraries, no frameworks, no paid services.
 | `index.html` | Page markup, header gear, home cards, dialogs, scanner overlay with modes |
 | `style.css` | All styles, light and dark (`html[data-theme="dark"]`), big text (`html[data-text="big"]`) |
 | `app.js` | Search, camera modes, Gemini and Open Food Facts calls, fridge, freezer, favourites, history, shop, backup, quiz, all screens, theme, text size, install |
-| `foods-all.js` | Food data (159 foods + 5 checks), unchanged |
-| `sw.js` | Service worker, cache `still-good-v11` |
+| `foods-all.js` | Food data (314 foods + 5 checks): 164 older entries as they were, plus 155 new foods from 1.6.0 |
+| `sw.js` | Service worker, cache `still-good-v12` |
 | `manifest.webmanifest` | Web app manifest with 4 shortcuts |
 | `manifest.json`, `background.js` | Chrome Web Store wrapper (no new permissions) |
 | `icon*.png`, `icon.svg` | Icons |
@@ -103,8 +112,8 @@ Nothing else is sent. Use "Clear my data" in Settings to erase saved data; "Remo
 ## Release steps
 
 1. Edit the site files at the repo root.
-2. Bump `CACHE_VERSION` in `sw.js` (now `still-good-v11`) so phones pick up new files.
-3. Bump `version` in `manifest.json` (now `1.5.0`) for the Chrome Web Store.
+2. Bump `CACHE_VERSION` in `sw.js` (now `still-good-v12`) so phones pick up new files.
+3. Bump `version` in `manifest.json` (now `1.6.0`) for the Chrome Web Store.
 4. Rebuild the zips from `still-good/`:
    - Chrome zip (15 files): `index.html`, `style.css`, `app.js`, `sw.js`, `foods-all.js`, `manifest.webmanifest`, `manifest.json`, `background.js`, `icon.svg`, `icon-16.png`, `icon-32.png`, `icon-48.png`, `icon-128.png`, `icon-192.png`, `icon-512.png`
    - Netlify zip (13 files): the same list without `manifest.json` and `background.js`
