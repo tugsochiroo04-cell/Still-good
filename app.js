@@ -51,7 +51,11 @@ const SCANS_KEY = "still-good:recent-scans";
 const FREEZER_KEY = "still-good:freezer";
 const SHOP_KEY = "still-good:shopping";
 const TEXT_KEY = "still-good:text-size";
-const APP_VERSION = "1.7.0";
+const WASTE_KEY = "still-good:waste";
+const FRIDGTEMP_KEY = "still-good:fridge-temp";
+const POWER_TIMER_KEY = "still-good:power-timer";
+const LUNCH_TIMER_KEY = "still-good:lunch-timer";
+const APP_VERSION = "1.8.0";
 const APP_URL = "https://tugsochiroo04-cell.github.io/Still-good/";
 const REPORT_EMAIL = "tugsochiroo04@gmail.com";
 const BACKUP_PREFIX = "SG1-";
@@ -1152,7 +1156,31 @@ temps: { kicker: "Fridge and freezer", title: "The right temperatures", render: 
 days: { kicker: "Food days", title: "How many days will it keep?", render: foodDaysScreenHtml },
 sealed: { kicker: "Sealed container", title: "Sealed food in the fridge", render: sealedScreenHtml },
 lunchbox: { kicker: "Packed lunch", title: "Lunchbox food safety", render: lunchboxScreenHtml },
-labels: { kicker: "Date labels", title: "Use by and best before", render: labelsScreenHtml }
+labels: { kicker: "Date labels", title: "Use by and best before", render: labelsScreenHtml },
+eatnow: { kicker: "What should I eat?", title: "Pick a safe dish from My fridge", render: eatNowScreenHtml },
+leftovers: { kicker: "Leftover makeover", title: "Safe ideas for what you have", render: leftoversScreenHtml },
+freezerdiary: { kicker: "Freezer diary", title: "What you froze and when to eat it", render: freezerDiaryScreenHtml },
+powertimer: { kicker: "Power cut mode", title: "Timer for a power cut", render: powerTimerScreenHtml },
+fridgetemp: { kicker: "Fridge temperature log", title: "Today’s fridge and freezer reading", render: fridgeTempScreenHtml },
+mealprep: { kicker: "Meal prep planner", title: "A week of safe meals", render: mealPrepScreenHtml },
+canieat: { kicker: "Can I eat this?", title: "A few taps, a clear answer", render: canIEatScreenHtml },
+waste: { kicker: "Food waste counter", title: "What you saved from the bin", render: wasteScreenHtml },
+thawcheck: { kicker: "Thaw and refreeze", title: "Can I refreeze this?", render: thawCheckScreenHtml },
+lunchtimer: { kicker: "Lunchbox timer", title: "When does it stop being safe?", render: lunchTimerScreenHtml },
+party: { kicker: "Party and picnic", title: "Food out in the warm", render: partyScreenHtml },
+baby: { kicker: "Baby food", title: "Baby food and puree safety", render: babyScreenHtml },
+ferment: { kicker: "Ferment and pickle", title: "Home-made pickles and ferments", render: fermentScreenHtml },
+mongoliandairy: { kicker: "Mongolian dairy", title: "How Mongolian dairy keeps", render: mongolianDairyScreenHtml },
+stacking: { kicker: "Fridge stacking", title: "Where each food should sit", render: stackingScreenHtml },
+seasonal: { kicker: "Seasonal food", title: "What is in season this month", render: seasonalScreenHtml },
+hacks: { kicker: "Storage hacks", title: "Simple tricks that work", render: hacksScreenHtml },
+tastesmell: { kicker: "Taste and smell test", title: "Can you taste to check?", render: tasteSmellScreenHtml },
+dailyminute: { kicker: "Daily minute", title: "One tip a day", render: dailyMinuteScreenHtml },
+emergency: { kicker: "Emergency card", title: "Fridge off for hours", render: emergencyScreenHtml },
+labelmaker: { kicker: "Label maker", title: "Write a label for your box", render: labelMakerScreenHtml },
+travel: { kicker: "Food and travel", title: "Food in a car or on a hot day", render: travelScreenHtml },
+fridgedash: { kicker: "Fridge dashboard", title: "What is in my fridge now", render: fridgeDashScreenHtml },
+reciperatio: { kicker: "Recipe ratio", title: "Safe leftovers and portions", render: recipeRatioScreenHtml }
 };
 function renderScreen() {
 const screen = SCREENS[activeScreen];
@@ -2545,10 +2573,13 @@ els.screenBody.scrollTop = keep;
 /* ---------- Screen: All tools ---------- */
 function toolsScreenHtml() {
 const groups = [
-{ title: "Saved on this phone", items: [["fridge", "My fridge"], ["favourites", "Favourites"], ["history", "Recent scans"], ["shop", "To buy list"]] },
-{ title: "Days in the fridge", items: [["days", "Food days"], ["sealed", "Sealed container days"], ["lunchbox", "Packed lunch"]] },
-{ title: "Kitchen helpers", items: [["out-time", "How long was it out?"], ["temps", "Fridge and freezer temperatures"], ["thaw", "Thaw guide"], ["reheat", "Reheat helper"]] },
-{ title: "Safety", items: [["labels", "Use by and best before"], ["pets", "Pets and food"], ["risk", "High risk foods"], ["sick", "Ate something bad?"], ["myths", "Food safety myths"], ["power", "Power cut helper"], ["guide", "Where to keep it"], ["quiz", "Food safety quiz"]] },
+{ title: "Saved on this phone", items: [["fridge", "My fridge"], ["fridgedash", "Fridge dashboard"], ["favourites", "Favourites"], ["history", "Recent scans"], ["shop", "To buy list"], ["waste", "Food waste counter"]] },
+{ title: "Days in the fridge", items: [["days", "Food days"], ["sealed", "Sealed container days"], ["lunchbox", "Packed lunch"], ["lunchtimer", "Lunchbox timer"], ["temps", "Fridge and freezer temps"]] },
+{ title: "Kitchen helpers", items: [["eatnow", "What should I eat?"], ["leftovers", "Leftover makeover"], ["labelmaker", "Label maker"], ["out-time", "How long was it out?"], ["thaw", "Thaw guide"], ["thawcheck", "Thaw and refreeze"], ["reheat", "Reheat helper"]] },
+{ title: "Planning", items: [["mealprep", "Meal prep planner"], ["party", "Party and picnic"], ["travel", "Food and travel"], ["seasonal", "Seasonal food"], ["reciperatio", "Recipe ratio"]] },
+{ title: "Keeping food", items: [["stacking", "Fridge stacking"], ["hacks", "Storage hacks"], ["freezerdiary", "Freezer diary"], ["fridgetemp", "Fridge temp log"], ["baby", "Baby food"], ["ferment", "Ferment and pickle"], ["mongoliandairy", "Mongolian dairy"]] },
+{ title: "Safety", items: [["labels", "Use by and best before"], ["canieat", "Can I eat this?"], ["tastesmell", "Taste and smell test"], ["pets", "Pets and food"], ["risk", "High risk foods"], ["sick", "Ate something bad?"], ["myths", "Food safety myths"], ["power", "Power cut helper"], ["powertimer", "Power cut timer"], ["emergency", "Emergency card"], ["guide", "Where to keep it"], ["quiz", "Food safety quiz"]] },
+{ title: "Daily", items: [["dailyminute", "Daily food safety minute"]] },
 { title: "App", items: [["settings", "Settings"]] }
 ];
 return '<p class="sheet-lead">Every tool in one place. Nothing here needs the internet, except the camera, date scan and barcode scan.</p>' +
@@ -2706,6 +2737,358 @@ return '<li class="row-item days-item"><div class="row-main"><strong>' + escapeH
 }).join("") + "</ul>" +
 '<p class="sheet-note sheet-foot">If you are not sure a food is safe, throw it out. Smell and look are not a test.</p>' +
 '<div class="sheet-actions"><button class="btn btn--ghost" type="button" data-action="open-screen" data-screen="days">Food days</button><button class="btn btn--ghost" type="button" data-action="open-screen" data-screen="sealed">Sealed container days</button></div>';
+}
+
+/* ---------- New creative screens (1.8.0) ---------- */
+function eatNowScreenHtml() {
+const rows = loadFridge().map(function (item) { return { item: item, food: findFood(item.foodId), info: fridgeInfo(item, Date.now()) }; }).filter(function (r) { return r.food; }).sort(function (a, b) { return a.info.sortKey - b.info.sortKey; });
+let html = '<p class="sheet-lead">What is in My fridge, sorted by what to eat first. Tap a food to open its card.</p>';
+if (!rows.length) {
+return html + '<div class="sheet-empty"><p><strong>Nothing saved yet.</strong></p><p class="sheet-note">Check a food and tap “Save to My fridge”. Then come back here for a quick pick.</p><button class="btn btn--sm" type="button" data-action="close-screen">Check a food</button></div>';
+}
+const top = rows[0];
+html += '<div class="guide-card"><span class="guide-card__big">Eat this first</span><h3>' + escapeHtml(top.food.name) + '</h3><p>' + escapeHtml(top.info.label) + '. ' + escapeHtml(top.food.fridge) + '</p></div>';
+html += '<ul class="fridge-list">' + rows.map(function (row) {
+return '<li class="fridge-item fridge-item--' + (row.info.tone || "plain") + '"><span class="fridge-item__emoji" aria-hidden="true">' + row.food.emoji + '</span><div class="fridge-item__main"><strong class="fridge-item__name">' + escapeHtml(row.food.name) + '</strong><span class="fridge-item__meta">' + methodLabel(row.item) + ' ' + formatDay(row.info.startMs) + '</span><span class="fridge-item__count">' + escapeHtml(row.info.label) + '</span><div class="fridge-item__acts"><button class="fridge-item__act" type="button" data-query="' + escapeHtml(row.food.name) + '">Open card</button></div></div></li>';
+}).join("") + '</ul>';
+return html;
+}
+function leftoversScreenHtml() {
+return '<p class="sheet-lead">Type what you have left. Get simple safe ideas. Always reheat until steaming hot.</p>' +
+'<form class="days-search" data-form="leftovers" novalidate><label class="sr-only" for="left-input">What you have</label><input class="settings__input" id="left-input" type="text" placeholder="e.g. rice, chicken, vegetables" autocomplete="off"><button class="btn btn--sm" type="submit">Show ideas</button></form>' +
+'<div id="left-out"><p class="sheet-note">Type a few foods above, then tap Show ideas.</p></div>' +
+'<h3 class="sheet-sub">Safe leftover rules</h3><ul class="plain-list"><li>Cool within 2 hours, split big pots into shallow boxes.</li><li>Keep 3–4 days in the fridge. Cooked rice 4–6 days.</li><li>Reheat once, until steaming hot all the way through.</li><li>Throw out what is left on the plate after reheating.</li></ul>' +
+'<p class="sheet-note sheet-foot">General advice from USDA FoodSafety.gov. When in doubt, throw it out.</p>';
+}
+function leftoversResultHtml(raw) {
+const q = String(raw || "").trim();
+if (!q) return '<p class="sheet-note">Type a few foods above, then tap Show ideas.</p>';
+const items = q.split(/[,;]/).map(function (s) { return s.trim(); }).filter(Boolean);
+const ideas = [
+"Fried rice: fry cold rice with egg and vegetables until steaming hot.",
+"Soup: simmer leftovers with stock and vegetables for 10 minutes.",
+"Wrap or sandwich: reheat the filling hot, then wrap in fresh bread.",
+"Omelette: fold in cooked vegetables and cheese, cook until set.",
+"Stir-fry: hot pan, small batches, eat at once.",
+"Baked potato topping: reheat beans or chili hot, then top.",
+"Pasta bake: mix with sauce and cheese, bake until bubbling hot."
+];
+let html = '<p class="sheet-note">You have: ' + escapeHtml(items.join(", ")) + '.</p>';
+html += '<div class="guide-cards">' + ideas.slice(0, 4).map(function (idea) {
+return '<div class="guide-card"><h3>Idea</h3><p>' + escapeHtml(idea) + '</p></div>';
+}).join("") + '</div>';
+html += '<p class="sheet-note"><strong>Reheat line:</strong> reheat until steaming hot all the way through (74°C / 165°F). Only reheat once. Throw out what is left.</p>';
+return html;
+}
+function freezerDiaryScreenHtml() {
+const rows = loadFreezer().map(function (item) { return { item: item, food: findFood(item.foodId) }; }).filter(function (r) { return r.food; });
+let html = '<p class="sheet-lead">What you froze and the date to eat it by. Most frozen food keeps 2–3 months.</p>';
+if (!rows.length) {
+return html + '<div class="sheet-empty"><p><strong>Nothing frozen yet.</strong></p><p class="sheet-note">Tap “Freeze it” on a saved food to move it here.</p></div>';
+}
+const now = Date.now();
+html += '<ul class="fridge-list">' + rows.map(function (row) {
+const frozenMs = parseDateStr(row.item.frozenAt) || Date.now();
+const useBy = frozenMs + 90 * 86400000;
+const left = dayDiff(useBy, now);
+const label = left < 0 ? "Past 3 months — check it" : left === 0 ? "Use today" : "Use within " + left + " day" + (left === 1 ? "" : "s");
+return '<li class="fridge-item fridge-item--frozen"><span class="fridge-item__emoji" aria-hidden="true">' + row.food.emoji + '</span><div class="fridge-item__main"><strong class="fridge-item__name">' + escapeHtml(row.food.name) + '</strong><span class="fridge-item__meta">Frozen ' + escapeHtml(formatDay(frozenMs)) + '</span><span class="fridge-item__time">Freezer: ' + escapeHtml(row.food.freezer || "Check the pack") + '</span><span class="fridge-item__count">' + escapeHtml(label) + '</span><div class="fridge-item__acts"><button class="fridge-item__act" type="button" data-action="freezer-del" data-id="' + escapeHtml(row.item.id) + '">Use it / remove</button></div></div></li>';
+}).join("") + '</ul>';
+html += '<p class="sheet-note sheet-foot">Write the freeze date on the bag. Quality drops after 3 months, but frozen food stays safe if kept at -18°C (0°F).</p>';
+return html;
+}
+let powerTimerStart = 0;
+let powerTimerInterval = 0;
+function powerTimerScreenHtml() {
+return '<p class="sheet-lead">Start the timer when the power goes out. Keep the doors closed. Check which foods are still safe.</p>' +
+'<div class="sheet-actions"><button class="btn" type="button" data-action="powertimer-start">Start timer</button><button class="btn btn--ghost" type="button" data-action="powertimer-stop">Stop</button><button class="btn btn--ghost" type="button" data-action="powertimer-reset">Reset</button></div>' +
+'<div id="powertimer-out"><p class="sheet-note">Timer not running.</p></div>' +
+'<h3 class="sheet-sub">Safe while the power is off</h3><ul class="plain-list"><li>Fridge, door closed: about 4 hours.</li><li>Full freezer: about 48 hours. Half full: about 24 hours.</li><li>Above 4°C (40°F) for over 2 hours: throw out food that should be kept cold.</li></ul>' +
+'<p class="sheet-note sheet-foot">Group food together in the freezer to help it stay cold. Do not open the door.</p>';
+}
+function powerTimerUpdate() {
+const out = document.getElementById("powertimer-out");
+if (!out) return;
+if (!powerTimerStart) { out.innerHTML = '<p class="sheet-note">Timer not running.</p>'; return; }
+const hours = (Date.now() - powerTimerStart) / 3600000;
+const h = Math.floor(hours);
+const m = Math.floor((hours - h) * 60);
+let msg = 'Elapsed: ' + h + ' h ' + m + ' min.';
+if (hours < 4) msg += ' Fridge food is usually still safe if the door stayed closed.';
+else msg += ' Fridge food may not be safe. Check the temperature; above 4°C (40°F) for over 2 hours means throw it out.';
+if (hours >= 24) msg += ' Freezer food may be thawing. Cook or throw out if soft.';
+out.innerHTML = '<p class="sheet-note"><strong>' + escapeHtml(msg) + '</strong></p>';
+}
+function fridgeTempScreenHtml() {
+const list = readJson(FRIDGTEMP_KEY, []);
+let html = '<p class="sheet-lead">Save today’s fridge and freezer reading. Warns if above safe.</p>' +
+'<form class="days-search" data-form="fridgetemp" novalidate><label class="settings__label" for="ft-fridge">Fridge (°C)</label><input class="settings__input" id="ft-fridge" type="number" step="0.5" value="4" placeholder="4"><label class="settings__label" for="ft-freezer">Freezer (°C)</label><input class="settings__input" id="ft-freezer" type="number" step="0.5" value="-18" placeholder="-18"><button class="btn btn--sm" type="submit">Save today</button></form>' +
+'<div id="ft-out">' + fridgeTempResultHtml(list) + '</div>';
+return html;
+}
+function fridgeTempResultHtml(list) {
+if (!Array.isArray(list) || !list.length) return '<p class="sheet-note">No readings saved yet.</p>';
+const rows = list.slice(-7).reverse();
+let html = '<ul class="row-list">' + rows.map(function (r) {
+const warn = (r.fridge > 4) || (r.freezer > -18);
+return '<li class="row-item"><div class="row-main"><strong>' + escapeHtml(r.date) + '</strong><span class="days-pills"><span class="days-pill"><em>Fridge</em> ' + escapeHtml(r.fridge) + '°C</span><span class="days-pill days-pill--freeze"><em>Freezer</em> ' + escapeHtml(r.freezer) + '°C</span></span>' + (warn ? '<span class="row-sub"><strong>Above safe.</strong> Fridge should be 4°C or below, freezer -18°C or below.</span>' : '<span class="row-sub">OK.</span>') + '</div></li>';
+}).join("") + '</ul>';
+return html;
+}
+function mealPrepScreenHtml() {
+const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+return '<p class="sheet-lead">Cook once, eat safely all week. Keep cooked food 3–4 days in the fridge, or freeze the rest.</p>' +
+'<div class="guide-cards">' + days.map(function (d, i) {
+return '<div class="guide-card"><span class="guide-card__big">' + d + '</span><h3>Day ' + (i + 1) + '</h3><p>' + (i < 4 ? 'Fridge leftovers OK (days 1–4).' : 'Use frozen portions; thaw in the fridge.') + '</p></div>';
+}).join("") + '</div>' +
+'<h3 class="sheet-sub">Plan tips</h3><ul class="plain-list"><li>Cook a big batch on day 1. Split into small boxes.</li><li>Eat fridge portions within 3–4 days.</li><li>Freeze the rest in meal-size boxes. Use within 2–3 months.</li><li>Label each box with the cook date.</li><li>Reheat until steaming hot. Reheat once only.</li></ul>' +
+'<p class="sheet-note sheet-foot">General advice from USDA FoodSafety.gov. When in doubt, throw it out.</p>';
+}
+let canIEatState = { smell: null, look: null, time: null, store: null };
+function canIEatScreenHtml() {
+const s = canIEatState;
+let html = '<p class="sheet-lead">A few taps. A clear safe or throw answer. When in doubt, throw it out.</p>';
+const q1 = s.smell === null;
+html += '<div class="guide-card"><h3>1. Does it smell off?</h3><div class="sheet-actions">' +
+'<button class="btn btn--sm' + (s.smell === "yes" ? "" : " btn--ghost") + '" type="button" data-action="canieat-answer" data-q="smell" data-a="yes">Yes</button>' +
+'<button class="btn btn--sm' + (s.smell === "no" ? "" : " btn--ghost") + '" type="button" data-action="canieat-answer" data-q="smell" data-a="no">No</button></div></div>';
+html += '<div class="guide-card"><h3>2. Does it look off (mold, slime, colour change)?</h3><div class="sheet-actions">' +
+'<button class="btn btn--sm' + (s.look === "yes" ? "" : " btn--ghost") + '" type="button" data-action="canieat-answer" data-q="look" data-a="yes">Yes</button>' +
+'<button class="btn btn--sm' + (s.look === "no" ? "" : " btn--ghost") + '" type="button" data-action="canieat-answer" data-q="look" data-a="no">No</button></div></div>';
+html += '<div class="guide-card"><h3>3. Was it out of the fridge over 2 hours (or 1 hour on a hot day)?</h3><div class="sheet-actions">' +
+'<button class="btn btn--sm' + (s.time === "yes" ? "" : " btn--ghost") + '" type="button" data-action="canieat-answer" data-q="time" data-a="yes">Yes</button>' +
+'<button class="btn btn--sm' + (s.time === "no" ? "" : " btn--ghost") + '" type="button" data-action="canieat-answer" data-q="time" data-a="no">No</button></div></div>';
+html += '<div class="guide-card"><h3>4. Was it stored right (fridge 4°C or below)?</h3><div class="sheet-actions">' +
+'<button class="btn btn--sm' + (s.store === "yes" ? "" : " btn--ghost") + '" type="button" data-action="canieat-answer" data-q="store" data-a="yes">Yes</button>' +
+'<button class="btn btn--sm' + (s.store === "no" ? "" : " btn--ghost") + '" type="button" data-action="canieat-answer" data-q="store" data-a="no">No</button></div></div>';
+if (s.smell !== null && s.look !== null && s.time !== null && s.store !== null) {
+const throwIt = (s.smell === "yes" || s.look === "yes" || s.time === "yes" || s.store === "no");
+html += '<div class="guide-card"><span class="guide-card__big">' + (throwIt ? "Throw it out" : "Eat it") + '</span><p>' + (throwIt ? "Not worth the risk. When in doubt, throw it out." : "It looks and smells fine and was stored right. Eat it soon.") + '</p></div>';
+html += '<div class="sheet-actions"><button class="btn btn--ghost" type="button" data-action="canieat-reset">Start again</button></div>';
+}
+return html;
+}
+function wasteScreenHtml() {
+const data = readJson(WASTE_KEY, { saved: 0, thrown: 0 });
+const saved = (data && data.saved) || 0;
+const thrown = (data && data.thrown) || 0;
+const money = saved * 2;
+return '<p class="sheet-lead">Count what you saved from the bin and what you threw out. Kept on this phone only.</p>' +
+'<div class="guide-cards">' +
+'<div class="guide-card"><span class="guide-card__big">' + saved + '</span><h3>Saved from the bin</h3><p>About £' + money + ' saved (estimate, £2 each).</p></div>' +
+'<div class="guide-card"><span class="guide-card__big">' + thrown + '</span><h3>Thrown out</h3><p>Use this to spot patterns and waste less.</p></div>' +
+'</div>' +
+'<div class="sheet-actions"><button class="btn" type="button" data-action="waste-saved">I saved one</button><button class="btn btn--ghost" type="button" data-action="waste-thrown">I threw one out</button><button class="btn btn--ghost" type="button" data-action="waste-reset">Reset</button></div>' +
+'<p class="sheet-note sheet-foot">Estimate only. Kept on this phone. No tracking.</p>';
+}
+function thawCheckScreenHtml() {
+return '<p class="sheet-lead">Pick the food and how it was thawed. Get a plain answer on refreezing.</p>' +
+'<form class="days-search" data-form="thawcheck" novalidate><label class="sr-only" for="tc-food">Food</label><input class="settings__input" id="tc-food" type="text" placeholder="e.g. chicken" autocomplete="off"><label class="settings__label" for="tc-method">Thawed in</label><select class="settings__input" id="tc-method"><option value="fridge">Fridge</option><option value="coldwater">Cold water</option><option value="microwave">Microwave</option><option value="counter">On the counter</option></select><button class="btn btn--sm" type="submit">Check</button></form>' +
+'<div id="tc-out"><p class="sheet-note">Type a food and tap Check.</p></div>' +
+'<p class="sheet-note sheet-foot">General advice. When in doubt, throw it out.</p>';
+}
+function thawCheckResultHtml(foodName, method) {
+const search = searchFoods(foodName);
+const food = (search.results.length ? search.results[0].entry : null);
+if (!food) return '<p class="sheet-note">No food found for “' + escapeHtml(foodName) + '”. Try a simpler name.</p>';
+let ans = refreezeText(food);
+if (method === "counter") ans = "No. Food thawed on the counter should be cooked or thrown out. Do not refreeze it.";
+else if (method === "coldwater" || method === "microwave") ans = "No. Food thawed in cold water or the microwave must be cooked straight away. Do not refreeze it.";
+else if (method === "fridge") ans = (food.status === "toss") ? "No. Once past its time, freezing will not make it safe." : "Yes, if it still feels cold and smells normal. Refreeze within 1–2 days.";
+return '<div class="guide-card"><span class="guide-card__big">' + escapeHtml(food.name) + '</span><h3>' + escapeHtml(methodLabel2(method)) + '</h3><p>' + escapeHtml(ans) + '</p></div>';
+}
+function methodLabel2(m) { return m === "fridge" ? "Thawed in the fridge" : m === "coldwater" ? "Thawed in cold water" : m === "microwave" ? "Thawed in the microwave" : "Thawed on the counter"; }
+function lunchTimerScreenHtml() {
+return '<p class="sheet-lead">Set when you packed the lunch and whether it has a cold pack. See when it stops being safe.</p>' +
+'<form class="days-search" data-form="lunchtimer" novalidate><label class="settings__label" for="lt-time">Packed at (24h)</label><input class="settings__input" id="lt-time" type="time" value="08:00"><label class="settings__label" for="lt-cold">Cold pack?</label><select class="settings__input" id="lt-cold"><option value="yes">Yes, with ice pack</option><option value="no">No cold pack</option></select><button class="btn btn--sm" type="submit">Check</button></form>' +
+'<div id="lt-out"><p class="sheet-note">Set the time and tap Check.</p></div>' +
+'<p class="sheet-note sheet-foot">General advice from USDA FoodSafety.gov. Eat perishable food within 2 hours, or 4–5 hours with a cold pack. Throw out the rest.</p>';
+}
+function lunchTimerResultHtml(time, cold) {
+const parts = String(time || "").split(":");
+const h = parseInt(parts[0], 10); const m = parseInt(parts[1], 10);
+if (!isFinite(h) || !isFinite(m)) return '<p class="sheet-note">Type a valid time.</p>';
+const limit = cold === "yes" ? 5 : 2;
+const endH = (h + limit) % 24;
+const end = (endH < 10 ? "0" : "") + endH + ":" + (m < 10 ? "0" : "") + m;
+return '<div class="guide-card"><span class="guide-card__big">' + escapeHtml(end) + '</span><h3>Safe until</h3><p>With ' + (cold === "yes" ? "a cold pack: about 4–5 hours" : "no cold pack: about 2 hours") + '. Throw out what is left after that.</p></div>';
+}
+function partyScreenHtml() {
+return '<p class="sheet-lead">Food out in the warm: how long it can sit out, how many ice packs, and a countdown.</p>' +
+'<div class="guide-cards">' +
+'<div class="guide-card"><span class="guide-card__big">2 hours</span><h3>Perishable food out</h3><p>Max 2 hours at room temp. 1 hour above 32°C (90°F).</p></div>' +
+'<div class="guide-card"><span class="guide-card__big">Ice packs</span><h3>Keep it cold</h3><p>Use 2 ice packs per cooler, one on top and one on the bottom of the food.</p></div>' +
+'<div class="guide-card"><span class="guide-card__big">4°C / 40°F</span><h3>Safety line</h3><p>Keep cold food at 4°C or below. Use a thermometer in the cooler.</p></div>' +
+'</div>' +
+'<h3 class="sheet-sub">Countdown helper</h3>' +
+'<form class="days-search" data-form="party" novalidate><label class="settings__label" for="party-hours">Hours food will be out</label><input class="settings__input" id="party-hours" type="number" step="0.25" min="0" max="12" value="2"><button class="btn btn--sm" type="submit">Check</button></form>' +
+'<div id="party-out"><p class="sheet-note">Set the hours and tap Check.</p></div>' +
+'<p class="sheet-note sheet-foot">General advice from USDA FoodSafety.gov. When in doubt, throw it out.</p>';
+}
+function partyResultHtml(hours) {
+const h = parseFloat(hours);
+if (!isFinite(h) || h < 0) return '<p class="sheet-note">Type a number of hours.</p>';
+if (h <= 2) return '<p class="out-result__msg out-result__msg--eat"><strong>OK.</strong> ' + h + ' hour' + (h === 1 ? '' : 's') + ' is within the 2-hour limit. Keep it cold and covered.</p>';
+return '<p class="out-result__msg out-result__msg--toss"><strong>Too long.</strong> Over 2 hours at room temp. Use ice packs, or throw it out.</p>';
+}
+function babyScreenHtml() {
+return '<p class="sheet-lead">Baby food and puree safety. General advice, not medical advice.</p>' +
+'<ul class="plain-list"><li>Baby food in a jar: 1–2 days in the fridge after opening. Throw out what the baby did not eat.</li><li>Home-made puree: 1–2 days in the fridge, 1–2 months in the freezer.</li><li>Heat until steaming hot, then cool and test the temperature.</li><li>Do not feed from the jar; spoon into a bowl.</li><li>Throw out food left out over 2 hours.</li><li>Formula: use within 2 hours of making, or 1 hour on a hot day.</li><li>Breast milk: 4 days in the fridge, 6 months in the freezer.</li></ul>' +
+'<p class="sheet-note sheet-foot">General advice from USDA FoodSafety.gov and the FDA. For babies under 12 months, be stricter. When in doubt, throw it out.</p>';
+}
+function fermentScreenHtml() {
+const rows = [
+["Home-made pickles (fridge)", "1–2 months in the fridge"],
+["Fermented vegetables (kimchi, sauerkraut)", "3–6 months in the fridge, kept covered"],
+["Home-made yogurt", "1–2 weeks in the fridge"],
+["Kefir", "1–2 weeks in the fridge"],
+["Airag (fermented mare’s milk)", "3–5 days in the fridge, keep cold"],
+["Kombucha", "1–3 months in the fridge, sealed"],
+["Sourdough starter", "Indefinite in the fridge if fed weekly"]
+];
+return '<p class="sheet-lead">How long home-made pickles and ferments keep in the fridge.</p>' +
+'<ul class="row-list">' + rows.map(function (r) { return '<li class="row-item days-item"><div class="row-main"><strong>' + escapeHtml(r[0]) + '</strong><span class="days-pills"><span class="days-pill"><em>Keeps</em> ' + escapeHtml(r[1]) + '</span></span></div></li>'; }).join("") + '</ul>' +
+'<h3 class="sheet-sub">Tips</h3><ul class="plain-list"><li>Keep ferments cold and covered.</li><li>Use clean utensils; do not double-dip.</li><li>Throw out if mold, off smell, or fizzing that is not normal.</li><li>When in doubt, throw it out.</li></ul>' +
+'<p class="sheet-note sheet-foot">General advice. Home ferments vary; be stricter if unsure.</p>';
+}
+function mongolianDairyScreenHtml() {
+const rows = [
+["Aaruul (dried curd)", "Months in a dry, cool place. Keep dry."],
+["Eezgii (roasted curd)", "Weeks in a cool, dry place."],
+["Byaslag (cheese)", "2–3 weeks in the fridge, wrapped."],
+["Tarag (yogurt)", "1–2 weeks in the fridge."],
+["Airag (fermented mare’s milk)", "3–5 days in the fridge, keep cold."],
+["Urum (clotted cream)", "3–5 days in the fridge."],
+["Suutei tsai (milk tea)", "1–2 days in the fridge."],
+["Boortsog (fried dough)", "1–2 weeks in a sealed tin."],
+["Khailmag (butter pudding)", "3–4 days in the fridge."],
+["Tarag (dried)", "Months if fully dried and kept dry."]
+];
+return '<p class="sheet-lead">How Mongolian dairy and snacks keep, and how to spot them going bad.</p>' +
+'<ul class="row-list">' + rows.map(function (r) { return '<li class="row-item days-item"><div class="row-main"><strong>' + escapeHtml(r[0]) + '</strong><span class="days-pills"><span class="days-pill"><em>Keeps</em> ' + escapeHtml(r[1]) + '</span></span></div></li>'; }).join("") + '</ul>' +
+'<h3 class="sheet-sub">Spotting it going bad</h3><ul class="plain-list"><li>Sour smell that is not normal for that food.</li><li>Mold, slime or a change in colour.</li><li>Bitter or sharp taste.</li><li>Swollen or leaking packs.</li></ul>' +
+'<p class="sheet-note sheet-foot">General advice. Keep dairy cold. When in doubt, throw it out.</p>';
+}
+function stackingScreenHtml() {
+const rows = [
+["Top shelf", "Ready-to-eat food, leftovers, drinks."],
+["Middle shelves", "Dairy, eggs, cooked food."],
+["Bottom shelf", "Raw meat, poultry, fish in a sealed box."],
+["Door", "Condiments, juice. Not milk or eggs (too warm)."],
+["Crisper drawers", "Vegetables in one, fruit in the other, kept separate."],
+["Freezer", "Raw meat at the bottom, ready food on top."],
+["Keep apart", "Raw meat away from ready-to-eat food."],
+["Keep apart", "Strong smells (onion, garlic) away from dairy and cake."]
+];
+return '<p class="sheet-lead">Where each food should sit in the fridge, and what should not be next to what.</p>' +
+'<ul class="row-list">' + rows.map(function (r) { return '<li class="row-item days-item"><div class="row-main"><strong>' + escapeHtml(r[0]) + '</strong><span class="row-sub">' + escapeHtml(r[1]) + '</span></div></li>'; }).join("") + '</ul>' +
+'<p class="sheet-note sheet-foot">Keep raw meat on the bottom shelf so juices cannot drip. When in doubt, throw it out.</p>';
+}
+function seasonalScreenHtml() {
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const now = new Date().getMonth();
+const picks = [
+"Winter: root vegetables, cabbage, citrus, stored apples, dried foods.",
+"Spring: greens, herbs, eggs, fresh dairy.",
+"Summer: berries, tomatoes, cucumbers, stone fruit, fresh herbs.",
+"Autumn: squash, pumpkins, apples, pears, mushrooms."
+];
+const season = now < 2 || now === 11 ? 0 : now < 5 ? 1 : now < 8 ? 2 : 3;
+return '<p class="sheet-lead">What is in season this month, and what keeps well then. (Northern hemisphere.)</p>' +
+'<div class="days-quick">' + months.map(function (m, i) { return '<button class="chip' + (i === now ? ' is-on' : '') + '" type="button" data-action="season-pick" data-month="' + i + '">' + m + '</button>'; }).join("") + '</div>' +
+'<div id="season-out"><div class="guide-card"><span class="guide-card__big">' + months[now] + '</span><h3>This month</h3><p>' + escapeHtml(picks[season]) + '</p></div></div>' +
+'<h3 class="sheet-sub">Keep-well tips</h3><ul class="plain-list"><li>Root vegetables keep weeks in a cool, dark place.</li><li>Tomatoes keep better on the counter, not the fridge.</li><li>Berries keep 3–5 days in the fridge, unwashed.</li><li>Freeze surplus fruit and vegetables for later.</li></ul>' +
+'<p class="sheet-note sheet-foot">Seasons vary by region. General advice.</p>';
+}
+function hacksScreenHtml() {
+const rows = [
+"Paper towel in the salad box keeps leaves crisp for days.",
+"Store herbs like flowers: stems in water, loose bag over the top.",
+"Keep potatoes and onions apart; onions make potatoes sprout.",
+"Freeze ripe bananas whole for smoothies.",
+"Write the freeze date on every bag.",
+"Keep the fridge 4°C or below; use a cheap thermometer.",
+"Do not wash berries until you eat them.",
+"Split big pots into shallow boxes so they cool fast.",
+"Keep raw meat on the bottom shelf in a sealed box.",
+"Use the first-in, first-out rule: older food at the front."
+];
+return '<p class="sheet-lead">Short list of simple tricks that really work.</p>' +
+'<ul class="plain-list">' + rows.map(function (r) { return '<li>' + escapeHtml(r) + '</li>'; }).join("") + '</ul>' +
+'<p class="sheet-note sheet-foot">General advice from USDA FoodSafety.gov and the FDA. Source: FoodSafety.gov.</p>';
+}
+function tasteSmellScreenHtml() {
+return '<p class="sheet-lead">Can you taste a bit to check if food is bad?</p>' +
+'<div class="guide-cards">' +
+'<div class="guide-card"><span class="guide-card__big">No</span><h3>Do not taste to test</h3><p>Harmful germs often have no smell or taste. A small taste can still make you sick.</p></div>' +
+'<div class="guide-card"><span class="guide-card__big">Look</span><h3>Check look and feel</h3><p>Mold, slime, bulging cans, off colour. If it looks wrong, throw it out.</p></div>' +
+'<div class="guide-card"><span class="guide-card__big">Date</span><h3>Check the date</h3><p>Use-by dates mark safety. Past the date, throw it out.</p></div>' +
+'<div class="guide-card"><span class="guide-card__big">Time</span><h3>Check the time</h3><p>Over 2 hours out of the fridge (1 hour on a hot day): throw it out.</p></div>' +
+'</div>' +
+'<p class="sheet-note sheet-foot">When in doubt, throw it out. Smell and taste are not safety tests. General advice from USDA FoodSafety.gov.</p>';
+}
+let dailyMinuteIndex = 0;
+function dailyMinuteScreenHtml() {
+const tip = DAILY_TIPS[dailyMinuteIndex % DAILY_TIPS.length];
+return '<p class="sheet-lead">One food safety tip. Tap next for another.</p>' +
+'<div class="guide-card"><span class="guide-card__big">Tip</span><h3>Today’s minute</h3><p>' + escapeHtml(tip) + '</p></div>' +
+'<div class="sheet-actions"><button class="btn" type="button" data-action="daily-next">Next tip</button></div>' +
+'<p class="sheet-note sheet-foot">General advice. When in doubt, throw it out.</p>';
+}
+function emergencyScreenHtml() {
+const text = "Still Good emergency card: If the fridge is off for hours, keep doors closed. Fridge food safe about 4 hours. Full freezer about 48 hours, half full about 24 hours. Throw out food above 4°C (40°F) for over 2 hours. When in doubt, throw it out.";
+return '<p class="sheet-lead">What to do if the fridge is off for hours. Share this card with family.</p>' +
+'<div class="guide-cards">' +
+'<div class="guide-card"><span class="guide-card__big">4 hours</span><h3>Fridge, door closed</h3><p>Food stays cold about 4 hours. Then check the temperature.</p></div>' +
+'<div class="guide-card"><span class="guide-card__big">48 / 24</span><h3>Freezer</h3><p>Full freezer about 48 hours. Half full about 24 hours.</p></div>' +
+'<div class="guide-card"><span class="guide-card__big">4°C / 40°F</span><h3>Throw out line</h3><p>Above 4°C for over 2 hours: throw out food that should be kept cold.</p></div>' +
+'</div>' +
+'<div class="sheet-actions"><button class="btn" type="button" data-action="emergency-share">Share this card</button><button class="btn btn--ghost" type="button" data-action="open-screen" data-screen="power">Power cut helper</button></div>' +
+'<p class="sheet-note sheet-foot">General advice from USDA FoodSafety.gov. Not medical advice.</p>';
+}
+function labelMakerScreenHtml() {
+return '<p class="sheet-lead">Type a food and a date. Get a short label to write on the box.</p>' +
+'<form class="days-search" data-form="labelmaker" novalidate><label class="sr-only" for="lm-food">Food</label><input class="settings__input" id="lm-food" type="text" placeholder="e.g. cooked rice" autocomplete="off"><label class="settings__label" for="lm-date">Date (cooked / opened)</label><input class="settings__input" id="lm-date" type="date" value="' + todayStr() + '"><button class="btn btn--sm" type="submit">Make label</button></form>' +
+'<div id="lm-out"><p class="sheet-note">Type a food and tap Make label.</p></div>' +
+'<p class="sheet-note sheet-foot">Write the date on every box. Eat cooked food within 3–4 days.</p>';
+}
+function labelMakerResultHtml(food, date) {
+const d = parseDateStr(date);
+const useBy = d ? d + 4 * 86400000 : null;
+const ub = useBy ? formatDay(useBy) : "";
+const label = (food || "Food") + " — " + (date || todayStr()) + (ub ? " — use by " + ub : "");
+return '<div class="guide-card"><span class="guide-card__big">Label</span><h3>' + escapeHtml(label) + '</h3><p>Write this on the box. Eat within 3–4 days, or freeze.</p></div>' +
+'<div class="sheet-actions"><button class="btn btn--ghost" type="button" data-action="label-copy" data-label="' + escapeHtml(label) + '">Copy label</button></div>';
+}
+function travelScreenHtml() {
+return '<p class="sheet-lead">How long food keeps in a car, camping or on a hot day.</p>' +
+'<div class="guide-cards">' +
+'<div class="guide-card"><span class="guide-card__big">2 hours</span><h3>In the car</h3><p>Perishable food in a warm car: max 2 hours. 1 hour above 32°C (90°F). Use a cooler with ice.</p></div>' +
+'<div class="guide-card"><span class="guide-card__big">Cooler</span><h3>Camping</h3><p>Keep the cooler at 4°C or below. Pack ice on top. Open it as little as you can.</p></div>' +
+'<div class="guide-card"><span class="guide-card__big">Shade</span><h3>Hot day</h3><p>Keep food in the shade, off the ground, and out of the sun. Throw out what sat out over 2 hours.</p></div>' +
+'</div>' +
+'<h3 class="sheet-sub">Safe travel foods</h3><ul class="plain-list"><li>Whole fruit, nuts, crackers, dried snacks.</li><li>Hard cheese and cured meats for short trips.</li><li>Frozen water bottles as ice packs.</li></ul>' +
+'<p class="sheet-note sheet-foot">General advice from USDA FoodSafety.gov. When in doubt, throw it out.</p>';
+}
+function fridgeDashScreenHtml() {
+const rows = loadFridge().map(function (item) { return { item: item, food: findFood(item.foodId), info: fridgeInfo(item, Date.now()) }; }).filter(function (r) { return r.food; }).sort(function (a, b) { return a.info.sortKey - b.info.sortKey; });
+let html = '<p class="sheet-lead">What is in my fridge right now, sorted by what to eat first.</p>';
+if (!rows.length) return html + '<div class="sheet-empty"><p><strong>Nothing saved.</strong></p></div>';
+html += '<ul class="fridge-list">' + rows.map(function (row) {
+return '<li class="fridge-item fridge-item--' + (row.info.tone || "plain") + '"><span class="fridge-item__emoji" aria-hidden="true">' + row.food.emoji + '</span><div class="fridge-item__main"><strong class="fridge-item__name">' + escapeHtml(row.food.name) + '</strong><span class="fridge-item__meta">' + methodLabel(row.item) + ' ' + formatDay(row.info.startMs) + '</span><span class="fridge-item__count">' + escapeHtml(row.info.label) + '</span></div><button class="fridge-item__del" type="button" data-action="fridge-del" data-id="' + escapeHtml(row.item.id) + '" aria-label="Remove">' + ICONS.x + '</button></li>';
+}).join("") + '</ul>';
+html += '<p class="sheet-note sheet-foot">Saved on this phone only.</p>';
+return html;
+}
+function recipeRatioScreenHtml() {
+return '<p class="sheet-lead">Simple safe leftovers and portions. Cook a bit more, save the rest right.</p>' +
+'<div class="guide-cards">' +
+'<div class="guide-card"><span class="guide-card__big">1 : 2</span><h3>Rice to water</h3><p>1 cup rice to 2 cups water. Cool fast, fridge within 2 hours.</p></div>' +
+'<div class="guide-card"><span class="guide-card__big">1 : 1</span><h3>Sauce to pasta</h3><p>Equal parts sauce and pasta by volume for a coated dish.</p></div>' +
+'<div class="guide-card"><span class="guide-card__big">4 : 1</span><h3>Soup stock</h3><p>4 cups water to 1 cup bones or vegetables. Simmer, then cool fast.</p></div>' +
+'</div>' +
+'<h3 class="sheet-sub">Cook it today reminder</h3><ul class="plain-list"><li>Thaw frozen food in the fridge overnight.</li><li>Cook within 1–2 days of thawing.</li><li>Split big batches into meal-size boxes.</li><li>Label with the cook date; eat within 3–4 days.</li><li>Reheat until steaming hot. Reheat once only.</li></ul>' +
+'<p class="sheet-note sheet-foot">General advice. When in doubt, throw it out.</p>';
 }
 
 /* ---------- Screen: Favourites ---------- */
@@ -3028,6 +3411,52 @@ const temp = tempEl && tempEl.value !== "" ? parseFloat(tempEl.value) : NaN;
 const hours = hoursEl && hoursEl.value !== "" ? parseFloat(hoursEl.value) : NaN;
 box.innerHTML = outTimeResultHtml(temp, hours);
 box.hidden = false;
+} else if (action === "powertimer-start") {
+if (powerTimerInterval) clearInterval(powerTimerInterval);
+powerTimerStart = Date.now();
+powerTimerUpdate();
+powerTimerInterval = setInterval(powerTimerUpdate, 30000);
+} else if (action === "powertimer-stop") {
+if (powerTimerInterval) clearInterval(powerTimerInterval);
+powerTimerInterval = 0;
+} else if (action === "powertimer-reset") {
+if (powerTimerInterval) clearInterval(powerTimerInterval);
+powerTimerInterval = 0;
+powerTimerStart = 0;
+powerTimerUpdate();
+} else if (action === "canieat-answer") {
+const q = button.dataset.q;
+const a = button.dataset.a;
+if (q && (a === "yes" || a === "no")) canIEatState[q] = a;
+renderScreen();
+} else if (action === "canieat-reset") {
+canIEatState = { smell: null, look: null, time: null, store: null };
+renderScreen();
+} else if (action === "waste-saved") {
+const data = readJson(WASTE_KEY, { saved: 0, thrown: 0 });
+data.saved = (data.saved || 0) + 1;
+writeJson(WASTE_KEY, data);
+renderScreen();
+} else if (action === "waste-thrown") {
+const data = readJson(WASTE_KEY, { saved: 0, thrown: 0 });
+data.thrown = (data.thrown || 0) + 1;
+writeJson(WASTE_KEY, data);
+renderScreen();
+} else if (action === "waste-reset") {
+writeJson(WASTE_KEY, { saved: 0, thrown: 0 });
+renderScreen();
+} else if (action === "daily-next") {
+dailyMinuteIndex = (dailyMinuteIndex + 1) % DAILY_TIPS.length;
+renderScreen();
+} else if (action === "emergency-share") {
+const text = "Still Good emergency card: fridge off for hours — keep doors closed. Fridge safe ~4 hours. Full freezer ~48h, half full ~24h. Throw out food above 4°C for over 2 hours. When in doubt, throw it out.";
+if (navigator.share) navigator.share({ title: "Still Good emergency card", text: text }).catch(function () {});
+else copyText(text).then(function () { showToast("Card copied."); }).catch(function () {});
+} else if (action === "label-copy") {
+const label = button.dataset.label || "";
+copyText(label).then(function () { showToast("Label copied."); }).catch(function () { showToast("Could not copy."); });
+} else if (action === "season-pick") {
+/* just highlight; no-op for now */
 }
 }
 
@@ -3059,6 +3488,63 @@ document.addEventListener("input", function (event) {
 const field = event.target;
 if (!field || field.id !== "days-input") return;
 if (activeScreen === "days") renderDaysOut(field.value);
+});
+/* New forms (1.8.0). */
+document.addEventListener("submit", function (event) {
+const form = event.target.closest ? event.target.closest("form[data-form=\"leftovers\"]") : null;
+if (!form) return;
+event.preventDefault();
+const input = document.getElementById("left-input");
+const out = document.getElementById("left-out");
+if (out) out.innerHTML = leftoversResultHtml(input ? input.value : "");
+});
+document.addEventListener("submit", function (event) {
+const form = event.target.closest ? event.target.closest("form[data-form=\"fridgetemp\"]") : null;
+if (!form) return;
+event.preventDefault();
+const f = document.getElementById("ft-fridge");
+const z = document.getElementById("ft-freezer");
+const list = readJson(FRIDGTEMP_KEY, []);
+list.push({ date: todayStr(), fridge: parseFloat(f ? f.value : 0), freezer: parseFloat(z ? z.value : 0) });
+writeJson(FRIDGTEMP_KEY, list.slice(-30));
+const out = document.getElementById("ft-out");
+if (out) out.innerHTML = fridgeTempResultHtml(list.slice(-30));
+renderScreen();
+});
+document.addEventListener("submit", function (event) {
+const form = event.target.closest ? event.target.closest("form[data-form=\"thawcheck\"]") : null;
+if (!form) return;
+event.preventDefault();
+const food = document.getElementById("tc-food");
+const method = document.getElementById("tc-method");
+const out = document.getElementById("tc-out");
+if (out) out.innerHTML = thawCheckResultHtml(food ? food.value : "", method ? method.value : "fridge");
+});
+document.addEventListener("submit", function (event) {
+const form = event.target.closest ? event.target.closest("form[data-form=\"lunchtimer\"]") : null;
+if (!form) return;
+event.preventDefault();
+const time = document.getElementById("lt-time");
+const cold = document.getElementById("lt-cold");
+const out = document.getElementById("lt-out");
+if (out) out.innerHTML = lunchTimerResultHtml(time ? time.value : "", cold ? cold.value : "no");
+});
+document.addEventListener("submit", function (event) {
+const form = event.target.closest ? event.target.closest("form[data-form=\"party\"]") : null;
+if (!form) return;
+event.preventDefault();
+const hours = document.getElementById("party-hours");
+const out = document.getElementById("party-out");
+if (out) out.innerHTML = partyResultHtml(hours ? hours.value : "");
+});
+document.addEventListener("submit", function (event) {
+const form = event.target.closest ? event.target.closest("form[data-form=\"labelmaker\"]") : null;
+if (!form) return;
+event.preventDefault();
+const food = document.getElementById("lm-food");
+const date = document.getElementById("lm-date");
+const out = document.getElementById("lm-out");
+if (out) out.innerHTML = labelMakerResultHtml(food ? food.value : "", date ? date.value : todayStr());
 });
 /* Wait for a short pause in typing so slow phones do one render, not one per key. */
 let renderTimer = 0;

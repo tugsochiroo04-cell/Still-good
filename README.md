@@ -56,6 +56,34 @@ No accounts, no ads, no tracking. No libraries, no frameworks, no paid services.
 - **Packed lunch (new in 1.7.0):** the 2-hour rule for a lunchbox, what an ice pack gives you (about 4–5 hours), and which foods are safe to pack warm.
 - **Use by and best before (new in 1.7.0):** what use-by, best-before, sell-by and freeze-by dates mean, and what to write on your own boxes.
 - The four new tools sit under **All tools** in a new "Days in the fridge" group. The home screen is unchanged.
+
+## New tools in 1.8.0
+
+- **What should I eat?** lists saved fridge items sorted by what to eat first and suggests one.
+- **Leftover makeover**: type what you have, get simple safe ideas, plus a reheat line.
+- **Freezer diary**: what you froze and the date to eat it by.
+- **Power cut mode**: a timer that shows which foods are still safe at each hour.
+- **Fridge temperature log**: save today's fridge and freezer reading and warn if above safe.
+- **Meal prep planner**: a week of safe meals with fridge days.
+- **Can I eat this?** wizard: a few taps about smell, look, time out and storage, then a clear safe or throw answer.
+- **Food waste counter**: how many items you saved from the bin and a money estimate, on the phone only.
+- **Thaw and refreeze checker**: pick the food and how it was thawed, get a plain answer.
+- **Lunchbox timer**: set a time, see when food stops being safe.
+- **Party and picnic planner**: how long food can sit out, ice packs, a countdown.
+- **Baby food**: how long baby food and puree keeps, heating and bottle safety.
+- **Ferment and pickle guide**: home-made pickles, kefir, yogurt and airag.
+- **Mongolian dairy guide**: aaruul, eezgii, byaslag, tarag, airag, urum, suutei tsai and more.
+- **Fridge stacking guide**: where each food should sit and what should not be next to what.
+- **Seasonal food calendar**: what is in season this month and what keeps well.
+- **Storage hacks**: short list of simple tricks that work.
+- **Taste and smell test**: why you cannot taste to check if food is bad.
+- **Daily food safety minute**: one tip a day with a next button.
+- **Emergency card**: what to do if the fridge is off for hours, with a share button.
+- **Label maker**: type a food and date, get a short label to write on the box.
+- **Food and travel**: how long food keeps in a car, camping or on a hot day.
+- **Fridge dashboard**: what is in my fridge right now, sorted soonest first.
+- **Recipe ratio helper**: simple safe leftovers and portions.
+- **Food waste counter**, **fridge dashboard** and the other new tools sit under **All tools** in clear groups. The home screen is unchanged.
 - Reheat helper: 74°C (165°F) all the way through, stir halfway, reheat once only. A short line sits on every cooked food card.
 - Thaw guide: fridge, cold water, microwave, and never on the counter, with rough times.
 - Ate something bad help: calm general advice (fluids, rest, when to see a doctor, and sooner for babies, older people and pregnant people) with a "not medical advice" line. Based on FDA / FoodSafety.gov and WHO general advice, cited in a code comment.
@@ -72,7 +100,7 @@ No accounts, no ads, no tracking. No libraries, no frameworks, no paid services.
 - Theme: Auto, Light or Dark, saved on the phone (`still-good:theme`).
 - Install and offline: install hint banner and header button, an offline badge, and a note that saved foods and the key stay on the phone. Slash `/` focuses the search box at any time.
 - App shortcuts: the PWA manifest offers Camera, My fridge, Browse and Quiz on a long press of the app icon (`?open=camera`, `?open=fridge`, `?browse=1`, `?open=quiz`).
-- Offline: service worker `still-good-v13` caches the page, CSS, JS, data and icons. Typing, browse, every tool screen, My fridge, favourites, history, shopping list, backup and restore work offline. The camera, date scan, barcode scan and voice need the internet, and say so clearly.
+- Offline: service worker `still-good-v14` caches the page, CSS, JS, data and icons. Typing, browse, every tool screen, My fridge, favourites, history, shopping list, backup and restore work offline. The camera, date scan, barcode scan and voice need the internet, and say so clearly.
 
 ## Files
 
@@ -103,6 +131,8 @@ No accounts, no ads, no tracking. No libraries, no frameworks, no paid services.
 - `still-good:theme` — `auto`, `light` or `dark`
 - `still-good:text-size` — `normal` or `big`
 - `still-good:install-dismissed` — install banner dismissed
+- `still-good:waste` — food waste counter (saved and thrown counts)
+- `still-good:fridge-temp` — saved fridge and freezer temperature readings
 
 ## Privacy
 
@@ -117,8 +147,8 @@ Nothing else is sent. Use "Clear my data" in Settings to erase saved data; "Remo
 ## Release steps
 
 1. Edit the site files at the repo root.
-2. Bump `CACHE_VERSION` in `sw.js` (now `still-good-v13`) so phones pick up new files.
-3. Bump `version` in `manifest.json` (now `1.7.0`) for the Chrome Web Store.
+2. Bump `CACHE_VERSION` in `sw.js` (now `still-good-v14`) so phones pick up new files.
+3. Bump `version` in `manifest.json` (now `1.8.0`) for the Chrome Web Store.
 4. Rebuild the zips from `still-good/`:
    - Chrome zip (15 files): `index.html`, `style.css`, `app.js`, `sw.js`, `foods-all.js`, `manifest.webmanifest`, `manifest.json`, `background.js`, `icon.svg`, `icon-16.png`, `icon-32.png`, `icon-48.png`, `icon-128.png`, `icon-192.png`, `icon-512.png`
    - Netlify zip (13 files): the same list without `manifest.json` and `background.js`
